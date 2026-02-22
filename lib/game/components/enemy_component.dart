@@ -25,7 +25,13 @@ class EnemyComponent extends CircleComponent {
   bool isAlive = true;
   double pathProgress = 0;
 
-  double get speed => definition.speed;
+  double _dotDps = 0;
+  double _dotRemaining = 0;
+  double _slowMultiplier = 1;
+  double _slowRemaining = 0;
+  double _stunRemaining = 0;
+
+  double get speed => definition.speed * _slowMultiplier;
   double get armor => definition.armor;
 
   @override
@@ -44,16 +50,58 @@ class EnemyComponent extends CircleComponent {
     final mitigated = max(1, damage - armor);
     currentHp -= mitigated;
     if (currentHp <= 0) {
-      isAlive = false;
-      onDeath();
-      removeFromParent();
+      _kill();
     }
+  }
+
+  void applyDot({required double dps, required double duration}) {
+    _dotDps = max(_dotDps, dps);
+    _dotRemaining = max(_dotRemaining, duration);
+  }
+
+  void applySlow({required double multiplier, required double duration}) {
+    _slowMultiplier = min(_slowMultiplier, multiplier);
+    _slowRemaining = max(_slowRemaining, duration);
+  }
+
+  void applyStun(double duration) {
+    _stunRemaining = max(_stunRemaining, duration);
+  }
+
+  void _kill() {
+    if (!isAlive) {
+      return;
+    }
+    isAlive = false;
+    onDeath();
+    removeFromParent();
   }
 
   @override
   void update(double dt) {
     super.update(dt);
-    if (!isAlive || path.length < 2 || _targetPathIndex >= path.length) {
+    if (!isAlive) {
+      return;
+    }
+
+    if (_dotRemaining > 0) {
+      _dotRemaining -= dt;
+      applyDamage(_dotDps * dt);
+    }
+
+    if (_slowRemaining > 0) {
+      _slowRemaining -= dt;
+      if (_slowRemaining <= 0) {
+        _slowMultiplier = 1;
+      }
+    }
+
+    if (_stunRemaining > 0) {
+      _stunRemaining -= dt;
+      return;
+    }
+
+    if (path.length < 2 || _targetPathIndex >= path.length) {
       return;
     }
 

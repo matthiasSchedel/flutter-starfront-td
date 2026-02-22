@@ -41,6 +41,12 @@ class SpriteRegistry {
 
   String effectAssetKey(String effectType) => 'effect:$effectType';
 
+  String abilityIconAssetPath(String abilityId) =>
+      'assets/ui/ability_$abilityId.png';
+
+  String commanderPortraitAssetPath(Faction faction) =>
+      'assets/ui/commander_${faction.name}.png';
+
   String? resolveAssetPath(String key) => _assetMap[key];
 
   Color placeholderTowerColor(Faction faction) {

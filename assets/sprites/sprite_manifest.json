@@ -1,1 +1,37 @@
-{}
+{
+  "tower:terran_gatling:t0:base": "assets/sprites/tower_terran_gatling_base.png",
+  "tower:terran_rocket:t0:base": "assets/sprites/tower_terran_rocket_base.png",
+  "tower:synthari_pulse:t0:base": "assets/sprites/tower_synthari_pulse_base.png",
+  "tower:synthari_obelisk:t0:base": "assets/sprites/tower_synthari_obelisk_base.png",
+  "tower:xenos_spitter:t0:base": "assets/sprites/tower_xenos_spitter_base.png",
+  "tower:xenos_spawner:t0:base": "assets/sprites/tower_xenos_spawner_base.png",
+
+  "enemy:terran:grunt": "assets/sprites/enemy_grunt.png",
+  "enemy:terran:runner": "assets/sprites/enemy_runner.png",
+  "enemy:terran:tank": "assets/sprites/enemy_tank.png",
+  "enemy:terran:shielded": "assets/sprites/enemy_shielded.png",
+  "enemy:terran:healer": "assets/sprites/enemy_healer.png",
+  "enemy:terran:boss": "assets/sprites/enemy_boss.png",
+
+  "enemy:synthari:grunt": "assets/sprites/enemy_grunt.png",
+  "enemy:synthari:runner": "assets/sprites/enemy_runner.png",
+  "enemy:synthari:tank": "assets/sprites/enemy_tank.png",
+  "enemy:synthari:shielded": "assets/sprites/enemy_shielded.png",
+  "enemy:synthari:healer": "assets/sprites/enemy_healer.png",
+  "enemy:synthari:boss": "assets/sprites/enemy_boss.png",
+
+  "enemy:xenos:grunt": "assets/sprites/enemy_grunt.png",
+  "enemy:xenos:runner": "assets/sprites/enemy_runner.png",
+  "enemy:xenos:tank": "assets/sprites/enemy_tank.png",
+  "enemy:xenos:shielded": "assets/sprites/enemy_shielded.png",
+  "enemy:xenos:healer": "assets/sprites/enemy_healer.png",
+  "enemy:xenos:boss": "assets/sprites/enemy_boss.png",
+
+  "projectile:bullet": "assets/sprites/projectile_bullet.png",
+  "projectile:rocket": "assets/sprites/projectile_rocket.png",
+  "projectile:beam": "assets/sprites/projectile_beam.png",
+  "projectile:chain": "assets/sprites/projectile_chain.png",
+
+  "effect:explosion": "assets/sprites/effect_explosion.png",
+  "effect:shield": "assets/sprites/effect_shield.png"
+}

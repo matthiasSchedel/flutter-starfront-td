@@ -5,9 +5,12 @@ import 'package:go_router/go_router.dart';
 
 import '../bloc/game_hud_bloc.dart';
 import '../bloc/mission_flow_bloc.dart';
+import '../game/components/tower_component.dart';
 import '../game/td_game.dart';
 import '../widgets/ability_bar.dart';
 import '../widgets/resource_bar.dart';
+import '../widgets/tower_info_panel.dart';
+import '../widgets/tower_selector.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -18,6 +21,8 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
   late final TdGame _game;
+  TowerComponent? _selectedTower;
+  String? _selectedTowerId;
 
   @override
   void initState() {
@@ -27,6 +32,9 @@ class _GameScreenState extends State<GameScreen> {
         context.read<GameHudBloc>().add(
           GameHudEvent.updated(gold: gold, lives: lives, wave: wave),
         );
+      }
+      ..onTowerSelected = (tower) {
+        setState(() => _selectedTower = tower);
       }
       ..onMissionComplete = (victory) {
         context.read<MissionFlowBloc>().add(
@@ -38,6 +46,10 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final towers = _game.availableTowers;
+    final activeTowerId =
+        _selectedTowerId ?? (towers.isNotEmpty ? towers.first.id : null);
+
     return Scaffold(
       body: Stack(
         children: [
@@ -61,12 +73,61 @@ class _GameScreenState extends State<GameScreen> {
               child: AbilityBar(onAbilityTapped: (_) {}),
             ),
           ),
-          Positioned(
-            right: 16,
-            bottom: 16,
-            child: FilledButton(
-              onPressed: () => context.go('/campaign'),
-              child: const Text('Exit'),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              width: double.infinity,
+              color: const Color(0xCC020617),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: TowerSelector(
+                      towers: towers,
+                      selectedTowerId: activeTowerId,
+                      onSelected: (tower) {
+                        setState(() => _selectedTowerId = tower.id);
+                        _game.selectTowerDefinition(tower.id);
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TowerInfoPanel(
+                      title: _selectedTower == null
+                          ? 'Select a tower on the grid'
+                          : '${_selectedTower!.definition.name} T${_selectedTower!.currentNode.tier}',
+                      upgradeButtons:
+                          _selectedTower?.availableUpgrades
+                              .map(
+                                (node) => FilledButton(
+                                  onPressed: () {
+                                    _game.upgradeSelectedTower(node.id);
+                                    setState(() {});
+                                  },
+                                  child: Text(
+                                    '${node.name} (${node.goldCost})',
+                                  ),
+                                ),
+                              )
+                              .toList(growable: false) ??
+                          const [],
+                      onSell: _selectedTower == null
+                          ? null
+                          : () {
+                              _game.sellSelectedTower();
+                              setState(() => _selectedTower = null);
+                            },
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  FilledButton(
+                    onPressed: () => context.go('/campaign'),
+                    child: const Text('Exit'),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

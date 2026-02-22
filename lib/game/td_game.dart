@@ -5,6 +5,7 @@ import '../config/faction_config.dart';
 import '../config/mission_config.dart';
 import '../models/enemy.dart';
 import '../models/mission.dart';
+import '../models/tower.dart';
 import '../models/wave.dart';
 import '../utils/grid_utils.dart';
 import 'components/effect_component.dart';
@@ -12,6 +13,7 @@ import 'components/enemy_component.dart';
 import 'components/grid_component.dart';
 import 'components/path_component.dart';
 import 'components/projectile_component.dart';
+import 'components/tower_component.dart';
 import 'managers/enemy_manager.dart';
 import 'managers/tower_manager.dart';
 import 'rendering/sprite_registry.dart';
@@ -38,13 +40,18 @@ class TdGame extends FlameGame with TapCallbacks {
   late final EnemyManager enemyManager;
   late final TowerManager towerManager;
 
-  final List<GridCoord> _occupiedTowerCells = <GridCoord>[];
-
   int lives = 20;
   int waveNumber = 1;
 
+  String? _selectedTowerId;
+  TowerComponent? _selectedTower;
+
   void Function(int gold, int lives, int wave)? onHudChanged;
   void Function(bool victory)? onMissionComplete;
+  void Function(TowerComponent?)? onTowerSelected;
+
+  List<TowerDefinition> get availableTowers =>
+      FactionConfig.towersByFaction[mission.playerFaction] ?? const [];
 
   @override
   Future<void> onLoad() async {
@@ -86,6 +93,10 @@ class TdGame extends FlameGame with TapCallbacks {
         economySystem.addGold(wave.baseReward.round());
       },
     );
+
+    _selectedTowerId = availableTowers.isNotEmpty
+        ? availableTowers.first.id
+        : null;
     waveSystem.start();
     _emitHud();
   }
@@ -103,6 +114,37 @@ class TdGame extends FlameGame with TapCallbacks {
     gridComponent.resizeTo(mission: mission, geometry: geometry);
     pathComponent.tileSize = geometry.tileSize;
     pathComponent.gridOffset = geometry.gridOffset;
+  }
+
+  void selectTowerDefinition(String towerId) {
+    _selectedTowerId = towerId;
+  }
+
+  bool upgradeSelectedTower(String nodeId) {
+    final selected = _selectedTower;
+    if (selected == null) {
+      return false;
+    }
+    final upgraded = towerManager.upgradeTower(selected, nodeId);
+    if (upgraded) {
+      onTowerSelected?.call(selected);
+      _emitHud();
+    }
+    return upgraded;
+  }
+
+  int? sellSelectedTower() {
+    final selected = _selectedTower;
+    if (selected == null) {
+      return null;
+    }
+    final refund = towerManager.sellTower(selected);
+    if (refund != null) {
+      _selectedTower = null;
+      onTowerSelected?.call(null);
+      _emitHud();
+    }
+    return refund;
   }
 
   void _spawnEnemy(WaveGroup group, int waveNumber) {
@@ -230,11 +272,19 @@ class TdGame extends FlameGame with TapCallbacks {
       return;
     }
 
-    if (towerManager.isOccupied(gridCoord, _occupiedTowerCells)) {
+    final existing = towerManager.towerAt(gridCoord);
+    if (existing != null) {
+      _selectedTower = existing;
+      onTowerSelected?.call(_selectedTower);
       return;
     }
 
-    final tower = FactionConfig.towersByFaction[mission.playerFaction]!.first;
+    final selectedId = _selectedTowerId;
+    if (selectedId == null) {
+      return;
+    }
+
+    final tower = FactionConfig.towerById(selectedId);
     final center = GridUtils.toWorld(
       coord: gridCoord,
       tileSize: gridComponent.tileSize,
@@ -245,12 +295,13 @@ class TdGame extends FlameGame with TapCallbacks {
       definition: tower,
       position: center,
       parent: this,
-      occupiedCoords: _occupiedTowerCells,
       gridCoord: gridCoord,
       onFire: spawnProjectile,
     );
 
     if (placed) {
+      _selectedTower = towerManager.towerAt(gridCoord);
+      onTowerSelected?.call(_selectedTower);
       _emitHud();
     }
   }

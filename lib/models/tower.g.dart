@@ -21,8 +21,19 @@ _TowerDefinition _$TowerDefinitionFromJson(Map<String, dynamic> json) =>
       upgradeRoot: UpgradeNode.fromJson(
         json['upgradeRoot'] as Map<String, dynamic>,
       ),
+      upgradeNodes:
+          (json['upgradeNodes'] as List<dynamic>?)
+              ?.map((e) => UpgradeNode.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <UpgradeNode>[],
       placeholderColor: json['placeholderColor'] as String,
       defaultTargeting: json['defaultTargeting'] as String? ?? 'nearest',
+      projectileFamily:
+          $enumDecodeNullable(
+            _$ProjectileFamilyEnumMap,
+            json['projectileFamily'],
+          ) ??
+          ProjectileFamily.bullet,
     );
 
 Map<String, dynamic> _$TowerDefinitionToJson(_TowerDefinition instance) =>
@@ -34,8 +45,10 @@ Map<String, dynamic> _$TowerDefinitionToJson(_TowerDefinition instance) =>
       'baseCost': instance.baseCost,
       'baseStats': instance.baseStats,
       'upgradeRoot': instance.upgradeRoot,
+      'upgradeNodes': instance.upgradeNodes,
       'placeholderColor': instance.placeholderColor,
       'defaultTargeting': instance.defaultTargeting,
+      'projectileFamily': _$ProjectileFamilyEnumMap[instance.projectileFamily]!,
     };
 
 const _$FactionEnumMap = {
@@ -49,4 +62,13 @@ const _$TowerArchetypeEnumMap = {
   TowerArchetype.slowAoe: 'slowAoe',
   TowerArchetype.support: 'support',
   TowerArchetype.summon: 'summon',
+};
+
+const _$ProjectileFamilyEnumMap = {
+  ProjectileFamily.bullet: 'bullet',
+  ProjectileFamily.rocket: 'rocket',
+  ProjectileFamily.beam: 'beam',
+  ProjectileFamily.chain: 'chain',
+  ProjectileFamily.aoePulse: 'aoePulse',
+  ProjectileFamily.bioUnit: 'bioUnit',
 };

@@ -3,22 +3,30 @@ import 'package:flutter/material.dart';
 import '../models/tower.dart';
 
 class TowerSelector extends StatelessWidget {
-  const TowerSelector({super.key, required this.towers});
+  const TowerSelector({
+    super.key,
+    required this.towers,
+    required this.onSelected,
+    required this.selectedTowerId,
+  });
 
   final List<TowerDefinition> towers;
+  final void Function(TowerDefinition tower) onSelected;
+  final String? selectedTowerId;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 72,
+      height: 76,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
           final tower = towers[index];
-          return Chip(
+          final selected = tower.id == selectedTowerId;
+          return ChoiceChip(
+            selected: selected,
+            onSelected: (_) => onSelected(tower),
             label: Text('${tower.name} (${tower.baseCost})'),
-            backgroundColor: const Color(0xFF1F2937),
-            labelStyle: const TextStyle(color: Colors.white),
           );
         },
         separatorBuilder: (_, _) => const SizedBox(width: 8),

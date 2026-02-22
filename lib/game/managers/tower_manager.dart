@@ -13,18 +13,17 @@ class TowerManager {
 
   final EconomySystem economySystem;
   final List<TowerComponent> towers = <TowerComponent>[];
+  final Map<GridCoord, TowerComponent> _towerByCell =
+      <GridCoord, TowerComponent>{};
 
-  bool isOccupied(GridCoord coord, List<GridCoord> occupiedCoords) {
-    return occupiedCoords.any(
-      (cell) => cell.col == coord.col && cell.row == coord.row,
-    );
-  }
+  TowerComponent? towerAt(GridCoord coord) => _towerByCell[coord];
+
+  bool isOccupied(GridCoord coord) => _towerByCell.containsKey(coord);
 
   bool placeTower({
     required TowerDefinition definition,
     required Vector2 position,
     required Component parent,
-    required List<GridCoord> occupiedCoords,
     required GridCoord gridCoord,
     required void Function(ProjectileComponent projectile) onFire,
   }) {
@@ -34,15 +33,47 @@ class TowerManager {
 
     final tower = TowerComponent(
       definition: definition,
+      gridCoord: gridCoord,
       center: position,
       onFire: onFire,
       targetingStrategy: TargetingStrategy.nearest,
-      tier: 0,
     );
     towers.add(tower);
-    occupiedCoords.add(gridCoord);
+    _towerByCell[gridCoord] = tower;
+    tower.investedGold = definition.baseCost;
     parent.add(tower);
     return true;
+  }
+
+  bool upgradeTower(TowerComponent tower, String nodeId) {
+    final node = tower.availableUpgrades
+        .where((n) => n.id == nodeId)
+        .firstOrNull;
+    if (node == null) {
+      return false;
+    }
+
+    if (!economySystem.deductGold(node.goldCost)) {
+      return false;
+    }
+
+    final upgraded = tower.upgrade(nodeId);
+    if (upgraded) {
+      tower.investedGold += node.goldCost;
+    }
+    return upgraded;
+  }
+
+  int? sellTower(TowerComponent tower) {
+    final existing = _towerByCell[tower.gridCoord];
+    if (existing == null) {
+      return null;
+    }
+
+    towers.remove(existing);
+    _towerByCell.remove(tower.gridCoord);
+    existing.removeFromParent();
+    return economySystem.sellRefund(existing.totalInvestedGold);
   }
 
   void tickTowers({
@@ -53,4 +84,8 @@ class TowerManager {
       tower.tryFire(enemies, targetingSystem);
     }
   }
+}
+
+extension<T> on Iterable<T> {
+  T? get firstOrNull => isEmpty ? null : first;
 }

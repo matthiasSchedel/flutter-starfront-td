@@ -1,7 +1,11 @@
+import 'dart:math';
+
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 
 import 'enemy_component.dart';
+
+enum ProjectileBehavior { direct, piercing, splash, chain, summon }
 
 class ProjectileComponent extends CircleComponent {
   ProjectileComponent({
@@ -9,7 +13,14 @@ class ProjectileComponent extends CircleComponent {
     required this.damage,
     required this.speed,
     required Vector2 start,
+    required this.enemyProvider,
+    required this.behavior,
     this.splashRadius = 0,
+    this.remainingPierces = 0,
+    this.chainCount = 0,
+    this.appliesDot = false,
+    this.dotDps = 0,
+    this.dotDuration = 0,
   }) : super(
          radius: 4,
          paint: Paint()..color = const Color(0xFFFACC15),
@@ -21,6 +32,13 @@ class ProjectileComponent extends CircleComponent {
   final double damage;
   final double speed;
   final double splashRadius;
+  final int remainingPierces;
+  final int chainCount;
+  final bool appliesDot;
+  final double dotDps;
+  final double dotDuration;
+  final ProjectileBehavior behavior;
+  final List<EnemyComponent> Function() enemyProvider;
 
   @override
   void update(double dt) {
@@ -33,12 +51,98 @@ class ProjectileComponent extends CircleComponent {
     final toTarget = target.position - position;
     final distance = toTarget.length;
     if (distance <= 1) {
-      target.applyDamage(damage);
-      removeFromParent();
+      _hitTarget(target);
       return;
     }
 
     final direction = toTarget / distance;
     position += direction * speed * 60 * dt;
+  }
+
+  void _hitTarget(EnemyComponent primary) {
+    switch (behavior) {
+      case ProjectileBehavior.direct:
+        _applyDirect(primary, damage);
+      case ProjectileBehavior.piercing:
+        _applyDirect(primary, damage);
+        _applyPiercing(primary);
+      case ProjectileBehavior.splash:
+        _applySplash(primary);
+      case ProjectileBehavior.chain:
+        _applyDirect(primary, damage);
+        _applyChain(primary);
+      case ProjectileBehavior.summon:
+        _applyDirect(primary, damage);
+    }
+    removeFromParent();
+  }
+
+  void _applyDirect(EnemyComponent enemy, double amount) {
+    enemy.applyDamage(amount);
+    if (appliesDot) {
+      enemy.applyDot(dps: dotDps, duration: dotDuration);
+    }
+  }
+
+  void _applySplash(EnemyComponent centerTarget) {
+    final enemies = enemyProvider();
+    for (final enemy in enemies) {
+      if (!enemy.isAlive || enemy.isRemoved) {
+        continue;
+      }
+      final distance = enemy.position.distanceTo(centerTarget.position);
+      if (distance <= splashRadius * 32) {
+        final falloff = max(0.4, 1 - (distance / (splashRadius * 32)));
+        _applyDirect(enemy, damage * falloff);
+      }
+    }
+  }
+
+  void _applyPiercing(EnemyComponent centerTarget) {
+    if (remainingPierces <= 0) {
+      return;
+    }
+    final enemies = enemyProvider();
+    final others =
+        enemies
+            .where(
+              (enemy) =>
+                  enemy != centerTarget && enemy.isAlive && !enemy.isRemoved,
+            )
+            .toList(growable: false)
+          ..sort(
+            (a, b) => a.position
+                .distanceTo(centerTarget.position)
+                .compareTo(b.position.distanceTo(centerTarget.position)),
+          );
+
+    for (final enemy in others.take(remainingPierces)) {
+      _applyDirect(enemy, damage * 0.8);
+    }
+  }
+
+  void _applyChain(EnemyComponent centerTarget) {
+    if (chainCount <= 0) {
+      return;
+    }
+    final enemies = enemyProvider();
+    final others =
+        enemies
+            .where(
+              (enemy) =>
+                  enemy != centerTarget && enemy.isAlive && !enemy.isRemoved,
+            )
+            .toList(growable: false)
+          ..sort(
+            (a, b) => a.position
+                .distanceTo(centerTarget.position)
+                .compareTo(b.position.distanceTo(centerTarget.position)),
+          );
+
+    var multiplier = 0.7;
+    for (final enemy in others.take(chainCount)) {
+      _applyDirect(enemy, damage * multiplier);
+      multiplier *= 0.75;
+    }
   }
 }

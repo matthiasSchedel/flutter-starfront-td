@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TowerDefinition {
 
- String get id; Faction get faction; String get name; TowerArchetype get archetype; int get baseCost; Map<String, double> get baseStats; UpgradeNode get upgradeRoot; String get placeholderColor; String get defaultTargeting;
+ String get id; Faction get faction; String get name; TowerArchetype get archetype; int get baseCost; Map<String, double> get baseStats; UpgradeNode get upgradeRoot; List<UpgradeNode> get upgradeNodes; String get placeholderColor; String get defaultTargeting; ProjectileFamily get projectileFamily;
 /// Create a copy of TowerDefinition
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $TowerDefinitionCopyWith<TowerDefinition> get copyWith => _$TowerDefinitionCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TowerDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.faction, faction) || other.faction == faction)&&(identical(other.name, name) || other.name == name)&&(identical(other.archetype, archetype) || other.archetype == archetype)&&(identical(other.baseCost, baseCost) || other.baseCost == baseCost)&&const DeepCollectionEquality().equals(other.baseStats, baseStats)&&(identical(other.upgradeRoot, upgradeRoot) || other.upgradeRoot == upgradeRoot)&&(identical(other.placeholderColor, placeholderColor) || other.placeholderColor == placeholderColor)&&(identical(other.defaultTargeting, defaultTargeting) || other.defaultTargeting == defaultTargeting));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TowerDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.faction, faction) || other.faction == faction)&&(identical(other.name, name) || other.name == name)&&(identical(other.archetype, archetype) || other.archetype == archetype)&&(identical(other.baseCost, baseCost) || other.baseCost == baseCost)&&const DeepCollectionEquality().equals(other.baseStats, baseStats)&&(identical(other.upgradeRoot, upgradeRoot) || other.upgradeRoot == upgradeRoot)&&const DeepCollectionEquality().equals(other.upgradeNodes, upgradeNodes)&&(identical(other.placeholderColor, placeholderColor) || other.placeholderColor == placeholderColor)&&(identical(other.defaultTargeting, defaultTargeting) || other.defaultTargeting == defaultTargeting)&&(identical(other.projectileFamily, projectileFamily) || other.projectileFamily == projectileFamily));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,faction,name,archetype,baseCost,const DeepCollectionEquality().hash(baseStats),upgradeRoot,placeholderColor,defaultTargeting);
+int get hashCode => Object.hash(runtimeType,id,faction,name,archetype,baseCost,const DeepCollectionEquality().hash(baseStats),upgradeRoot,const DeepCollectionEquality().hash(upgradeNodes),placeholderColor,defaultTargeting,projectileFamily);
 
 @override
 String toString() {
-  return 'TowerDefinition(id: $id, faction: $faction, name: $name, archetype: $archetype, baseCost: $baseCost, baseStats: $baseStats, upgradeRoot: $upgradeRoot, placeholderColor: $placeholderColor, defaultTargeting: $defaultTargeting)';
+  return 'TowerDefinition(id: $id, faction: $faction, name: $name, archetype: $archetype, baseCost: $baseCost, baseStats: $baseStats, upgradeRoot: $upgradeRoot, upgradeNodes: $upgradeNodes, placeholderColor: $placeholderColor, defaultTargeting: $defaultTargeting, projectileFamily: $projectileFamily)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $TowerDefinitionCopyWith<$Res>  {
   factory $TowerDefinitionCopyWith(TowerDefinition value, $Res Function(TowerDefinition) _then) = _$TowerDefinitionCopyWithImpl;
 @useResult
 $Res call({
- String id, Faction faction, String name, TowerArchetype archetype, int baseCost, Map<String, double> baseStats, UpgradeNode upgradeRoot, String placeholderColor, String defaultTargeting
+ String id, Faction faction, String name, TowerArchetype archetype, int baseCost, Map<String, double> baseStats, UpgradeNode upgradeRoot, List<UpgradeNode> upgradeNodes, String placeholderColor, String defaultTargeting, ProjectileFamily projectileFamily
 });
 
 
@@ -65,7 +65,7 @@ class _$TowerDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of TowerDefinition
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? faction = null,Object? name = null,Object? archetype = null,Object? baseCost = null,Object? baseStats = null,Object? upgradeRoot = null,Object? placeholderColor = null,Object? defaultTargeting = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? faction = null,Object? name = null,Object? archetype = null,Object? baseCost = null,Object? baseStats = null,Object? upgradeRoot = null,Object? upgradeNodes = null,Object? placeholderColor = null,Object? defaultTargeting = null,Object? projectileFamily = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,faction: null == faction ? _self.faction : faction // ignore: cast_nullable_to_non_nullable
@@ -74,9 +74,11 @@ as String,archetype: null == archetype ? _self.archetype : archetype // ignore: 
 as TowerArchetype,baseCost: null == baseCost ? _self.baseCost : baseCost // ignore: cast_nullable_to_non_nullable
 as int,baseStats: null == baseStats ? _self.baseStats : baseStats // ignore: cast_nullable_to_non_nullable
 as Map<String, double>,upgradeRoot: null == upgradeRoot ? _self.upgradeRoot : upgradeRoot // ignore: cast_nullable_to_non_nullable
-as UpgradeNode,placeholderColor: null == placeholderColor ? _self.placeholderColor : placeholderColor // ignore: cast_nullable_to_non_nullable
+as UpgradeNode,upgradeNodes: null == upgradeNodes ? _self.upgradeNodes : upgradeNodes // ignore: cast_nullable_to_non_nullable
+as List<UpgradeNode>,placeholderColor: null == placeholderColor ? _self.placeholderColor : placeholderColor // ignore: cast_nullable_to_non_nullable
 as String,defaultTargeting: null == defaultTargeting ? _self.defaultTargeting : defaultTargeting // ignore: cast_nullable_to_non_nullable
-as String,
+as String,projectileFamily: null == projectileFamily ? _self.projectileFamily : projectileFamily // ignore: cast_nullable_to_non_nullable
+as ProjectileFamily,
   ));
 }
 /// Create a copy of TowerDefinition
@@ -170,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Faction faction,  String name,  TowerArchetype archetype,  int baseCost,  Map<String, double> baseStats,  UpgradeNode upgradeRoot,  String placeholderColor,  String defaultTargeting)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Faction faction,  String name,  TowerArchetype archetype,  int baseCost,  Map<String, double> baseStats,  UpgradeNode upgradeRoot,  List<UpgradeNode> upgradeNodes,  String placeholderColor,  String defaultTargeting,  ProjectileFamily projectileFamily)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TowerDefinition() when $default != null:
-return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost,_that.baseStats,_that.upgradeRoot,_that.placeholderColor,_that.defaultTargeting);case _:
+return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost,_that.baseStats,_that.upgradeRoot,_that.upgradeNodes,_that.placeholderColor,_that.defaultTargeting,_that.projectileFamily);case _:
   return orElse();
 
 }
@@ -191,10 +193,10 @@ return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Faction faction,  String name,  TowerArchetype archetype,  int baseCost,  Map<String, double> baseStats,  UpgradeNode upgradeRoot,  String placeholderColor,  String defaultTargeting)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Faction faction,  String name,  TowerArchetype archetype,  int baseCost,  Map<String, double> baseStats,  UpgradeNode upgradeRoot,  List<UpgradeNode> upgradeNodes,  String placeholderColor,  String defaultTargeting,  ProjectileFamily projectileFamily)  $default,) {final _that = this;
 switch (_that) {
 case _TowerDefinition():
-return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost,_that.baseStats,_that.upgradeRoot,_that.placeholderColor,_that.defaultTargeting);case _:
+return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost,_that.baseStats,_that.upgradeRoot,_that.upgradeNodes,_that.placeholderColor,_that.defaultTargeting,_that.projectileFamily);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +213,10 @@ return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Faction faction,  String name,  TowerArchetype archetype,  int baseCost,  Map<String, double> baseStats,  UpgradeNode upgradeRoot,  String placeholderColor,  String defaultTargeting)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Faction faction,  String name,  TowerArchetype archetype,  int baseCost,  Map<String, double> baseStats,  UpgradeNode upgradeRoot,  List<UpgradeNode> upgradeNodes,  String placeholderColor,  String defaultTargeting,  ProjectileFamily projectileFamily)?  $default,) {final _that = this;
 switch (_that) {
 case _TowerDefinition() when $default != null:
-return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost,_that.baseStats,_that.upgradeRoot,_that.placeholderColor,_that.defaultTargeting);case _:
+return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost,_that.baseStats,_that.upgradeRoot,_that.upgradeNodes,_that.placeholderColor,_that.defaultTargeting,_that.projectileFamily);case _:
   return null;
 
 }
@@ -226,7 +228,7 @@ return $default(_that.id,_that.faction,_that.name,_that.archetype,_that.baseCost
 @JsonSerializable()
 
 class _TowerDefinition implements TowerDefinition {
-  const _TowerDefinition({required this.id, required this.faction, required this.name, required this.archetype, required this.baseCost, final  Map<String, double> baseStats = const <String, double>{}, required this.upgradeRoot, required this.placeholderColor, this.defaultTargeting = 'nearest'}): _baseStats = baseStats;
+  const _TowerDefinition({required this.id, required this.faction, required this.name, required this.archetype, required this.baseCost, final  Map<String, double> baseStats = const <String, double>{}, required this.upgradeRoot, final  List<UpgradeNode> upgradeNodes = const <UpgradeNode>[], required this.placeholderColor, this.defaultTargeting = 'nearest', this.projectileFamily = ProjectileFamily.bullet}): _baseStats = baseStats,_upgradeNodes = upgradeNodes;
   factory _TowerDefinition.fromJson(Map<String, dynamic> json) => _$TowerDefinitionFromJson(json);
 
 @override final  String id;
@@ -242,8 +244,16 @@ class _TowerDefinition implements TowerDefinition {
 }
 
 @override final  UpgradeNode upgradeRoot;
+ final  List<UpgradeNode> _upgradeNodes;
+@override@JsonKey() List<UpgradeNode> get upgradeNodes {
+  if (_upgradeNodes is EqualUnmodifiableListView) return _upgradeNodes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_upgradeNodes);
+}
+
 @override final  String placeholderColor;
 @override@JsonKey() final  String defaultTargeting;
+@override@JsonKey() final  ProjectileFamily projectileFamily;
 
 /// Create a copy of TowerDefinition
 /// with the given fields replaced by the non-null parameter values.
@@ -258,16 +268,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TowerDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.faction, faction) || other.faction == faction)&&(identical(other.name, name) || other.name == name)&&(identical(other.archetype, archetype) || other.archetype == archetype)&&(identical(other.baseCost, baseCost) || other.baseCost == baseCost)&&const DeepCollectionEquality().equals(other._baseStats, _baseStats)&&(identical(other.upgradeRoot, upgradeRoot) || other.upgradeRoot == upgradeRoot)&&(identical(other.placeholderColor, placeholderColor) || other.placeholderColor == placeholderColor)&&(identical(other.defaultTargeting, defaultTargeting) || other.defaultTargeting == defaultTargeting));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TowerDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.faction, faction) || other.faction == faction)&&(identical(other.name, name) || other.name == name)&&(identical(other.archetype, archetype) || other.archetype == archetype)&&(identical(other.baseCost, baseCost) || other.baseCost == baseCost)&&const DeepCollectionEquality().equals(other._baseStats, _baseStats)&&(identical(other.upgradeRoot, upgradeRoot) || other.upgradeRoot == upgradeRoot)&&const DeepCollectionEquality().equals(other._upgradeNodes, _upgradeNodes)&&(identical(other.placeholderColor, placeholderColor) || other.placeholderColor == placeholderColor)&&(identical(other.defaultTargeting, defaultTargeting) || other.defaultTargeting == defaultTargeting)&&(identical(other.projectileFamily, projectileFamily) || other.projectileFamily == projectileFamily));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,faction,name,archetype,baseCost,const DeepCollectionEquality().hash(_baseStats),upgradeRoot,placeholderColor,defaultTargeting);
+int get hashCode => Object.hash(runtimeType,id,faction,name,archetype,baseCost,const DeepCollectionEquality().hash(_baseStats),upgradeRoot,const DeepCollectionEquality().hash(_upgradeNodes),placeholderColor,defaultTargeting,projectileFamily);
 
 @override
 String toString() {
-  return 'TowerDefinition(id: $id, faction: $faction, name: $name, archetype: $archetype, baseCost: $baseCost, baseStats: $baseStats, upgradeRoot: $upgradeRoot, placeholderColor: $placeholderColor, defaultTargeting: $defaultTargeting)';
+  return 'TowerDefinition(id: $id, faction: $faction, name: $name, archetype: $archetype, baseCost: $baseCost, baseStats: $baseStats, upgradeRoot: $upgradeRoot, upgradeNodes: $upgradeNodes, placeholderColor: $placeholderColor, defaultTargeting: $defaultTargeting, projectileFamily: $projectileFamily)';
 }
 
 
@@ -278,7 +288,7 @@ abstract mixin class _$TowerDefinitionCopyWith<$Res> implements $TowerDefinition
   factory _$TowerDefinitionCopyWith(_TowerDefinition value, $Res Function(_TowerDefinition) _then) = __$TowerDefinitionCopyWithImpl;
 @override @useResult
 $Res call({
- String id, Faction faction, String name, TowerArchetype archetype, int baseCost, Map<String, double> baseStats, UpgradeNode upgradeRoot, String placeholderColor, String defaultTargeting
+ String id, Faction faction, String name, TowerArchetype archetype, int baseCost, Map<String, double> baseStats, UpgradeNode upgradeRoot, List<UpgradeNode> upgradeNodes, String placeholderColor, String defaultTargeting, ProjectileFamily projectileFamily
 });
 
 
@@ -295,7 +305,7 @@ class __$TowerDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of TowerDefinition
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? faction = null,Object? name = null,Object? archetype = null,Object? baseCost = null,Object? baseStats = null,Object? upgradeRoot = null,Object? placeholderColor = null,Object? defaultTargeting = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? faction = null,Object? name = null,Object? archetype = null,Object? baseCost = null,Object? baseStats = null,Object? upgradeRoot = null,Object? upgradeNodes = null,Object? placeholderColor = null,Object? defaultTargeting = null,Object? projectileFamily = null,}) {
   return _then(_TowerDefinition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,faction: null == faction ? _self.faction : faction // ignore: cast_nullable_to_non_nullable
@@ -304,9 +314,11 @@ as String,archetype: null == archetype ? _self.archetype : archetype // ignore: 
 as TowerArchetype,baseCost: null == baseCost ? _self.baseCost : baseCost // ignore: cast_nullable_to_non_nullable
 as int,baseStats: null == baseStats ? _self._baseStats : baseStats // ignore: cast_nullable_to_non_nullable
 as Map<String, double>,upgradeRoot: null == upgradeRoot ? _self.upgradeRoot : upgradeRoot // ignore: cast_nullable_to_non_nullable
-as UpgradeNode,placeholderColor: null == placeholderColor ? _self.placeholderColor : placeholderColor // ignore: cast_nullable_to_non_nullable
+as UpgradeNode,upgradeNodes: null == upgradeNodes ? _self._upgradeNodes : upgradeNodes // ignore: cast_nullable_to_non_nullable
+as List<UpgradeNode>,placeholderColor: null == placeholderColor ? _self.placeholderColor : placeholderColor // ignore: cast_nullable_to_non_nullable
 as String,defaultTargeting: null == defaultTargeting ? _self.defaultTargeting : defaultTargeting // ignore: cast_nullable_to_non_nullable
-as String,
+as String,projectileFamily: null == projectileFamily ? _self.projectileFamily : projectileFamily // ignore: cast_nullable_to_non_nullable
+as ProjectileFamily,
   ));
 }
 
