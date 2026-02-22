@@ -49,6 +49,8 @@ class _SlowField {
   double remaining;
 }
 
+enum PlacementValidationResult { valid, onPath, occupied, outsideGrid }
+
 class TdGame extends FlameGame with TapCallbacks {
   TdGame({
     Mission? mission,
@@ -91,7 +93,7 @@ class TdGame extends FlameGame with TapCallbacks {
   String? _selectedTowerId;
   TowerComponent? _selectedTower;
 
-  void Function(int gold, int lives, int wave)? onHudChanged;
+  void Function(int gold, int lives, int wave, String? message)? onHudChanged;
   void Function(bool victory)? onMissionComplete;
   void Function(TowerComponent?)? onTowerSelected;
 
@@ -101,6 +103,7 @@ class TdGame extends FlameGame with TapCallbacks {
   @override
   Future<void> onLoad() async {
     await super.onLoad();
+    images.prefix = '';
 
     spriteRegistry = SpriteRegistry();
     await spriteRegistry.loadManifest();
@@ -285,6 +288,16 @@ class TdGame extends FlameGame with TapCallbacks {
     return abilitySystem.cooldownRemaining(abilityId);
   }
 
+  PlacementValidationResult validatePlacement(GridCoord coord) {
+    if (gridComponent.isPath(coord)) {
+      return PlacementValidationResult.onPath;
+    }
+    if (towerManager.isOccupied(coord)) {
+      return PlacementValidationResult.occupied;
+    }
+    return PlacementValidationResult.valid;
+  }
+
   void _spawnEnemy(WaveGroup group, int waveNumber) {
     final def = _enemyDefinitionFor(group.type, waveNumber);
     final path = pathfindingSystem.worldPathForMission(
@@ -369,10 +382,15 @@ class TdGame extends FlameGame with TapCallbacks {
     required EnemyDefinition definition,
     required List<Vector2> path,
   }) {
+    final enemyAsset = spriteRegistry.enemyAssetPath(
+      faction: mission.enemyFaction,
+      enemyId: definition.id,
+    );
     late EnemyComponent enemy;
     enemy = EnemyComponent(
       definition: definition,
       path: path,
+      spriteAssetPath: enemyAsset,
       enemyProvider: () => enemyManager.enemies,
       radius: gridComponent.tileSize * 0.22,
       onReachEnd: () {
@@ -412,7 +430,10 @@ class TdGame extends FlameGame with TapCallbacks {
   void _spawnEffect(Vector2 at, EnemyType type) {
     final effect = _effectPool.acquire();
     effect.onFinished = (component) => _effectPool.release(component);
-    effect.activate(at, color: _effectColor(type));
+    final effectAsset = type == EnemyType.shielded
+        ? spriteRegistry.effectAssetPath('shield')
+        : spriteRegistry.effectAssetPath('explosion');
+    effect.activate(at, color: _effectColor(type), assetPath: effectAsset);
     add(effect);
   }
 
@@ -480,7 +501,9 @@ class TdGame extends FlameGame with TapCallbacks {
       return;
     }
 
-    if (!gridComponent.isBuildable(gridCoord)) {
+    final placement = validatePlacement(gridCoord);
+    if (placement == PlacementValidationResult.onPath) {
+      _emitTransientHudMessage('Cannot build on lane');
       return;
     }
 
@@ -488,6 +511,7 @@ class TdGame extends FlameGame with TapCallbacks {
     if (existing != null) {
       _selectedTower = existing;
       onTowerSelected?.call(_selectedTower);
+      _emitTransientHudMessage('Tile occupied');
       return;
     }
 
@@ -497,6 +521,10 @@ class TdGame extends FlameGame with TapCallbacks {
     }
 
     final tower = FactionConfig.towerById(selectedId);
+    final towerSprite = spriteRegistry.towerBaseAssetPath(tower.id);
+    final projectileSprite = spriteRegistry.projectileAssetPath(
+      tower.projectileFamily,
+    );
     final center = GridUtils.toWorld(
       coord: gridCoord,
       tileSize: gridComponent.tileSize,
@@ -508,6 +536,9 @@ class TdGame extends FlameGame with TapCallbacks {
       position: center,
       parent: this,
       gridCoord: gridCoord,
+      tileSize: gridComponent.tileSize,
+      spriteAssetPath: towerSprite,
+      projectileSpriteAssetPath: projectileSprite,
       onFire: spawnProjectile,
     );
 
@@ -516,11 +547,30 @@ class TdGame extends FlameGame with TapCallbacks {
       _selectedTower = towerManager.towerAt(gridCoord);
       onTowerSelected?.call(_selectedTower);
       _emitHud();
+    } else {
+      _emitTransientHudMessage('Not enough gold');
     }
   }
 
-  void _emitHud() {
-    onHudChanged?.call(economySystem.gold, lives, waveSystem.currentWaveNumber);
+  void _emitTransientHudMessage(String message) {
+    _emitHud(message: message);
+    unawaited(
+      Future<void>.delayed(const Duration(milliseconds: 1200), () {
+        if (_missionEnded || isRemoved) {
+          return;
+        }
+        _emitHud();
+      }),
+    );
+  }
+
+  void _emitHud({String? message}) {
+    onHudChanged?.call(
+      economySystem.gold,
+      lives,
+      waveSystem.currentWaveNumber,
+      message,
+    );
   }
 
   bool _resolvePendingAbility(GridCoord gridCoord, Vector2 canvasPosition) {

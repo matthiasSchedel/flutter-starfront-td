@@ -11,6 +11,7 @@ class EnemyComponent extends CircleComponent {
   EnemyComponent({
     required this.definition,
     required this.path,
+    required this.spriteAssetPath,
     required this.onReachEnd,
     required this.onDeath,
     required this.enemyProvider,
@@ -22,10 +23,12 @@ class EnemyComponent extends CircleComponent {
 
   final EnemyDefinition definition;
   final List<Vector2> path;
+  final String? spriteAssetPath;
   final VoidCallback onReachEnd;
   final VoidCallback onDeath;
   final List<EnemyComponent> Function() enemyProvider;
   final EnemyDamageCallback? onDamage;
+  Sprite? _sprite;
 
   int _targetPathIndex = 1;
   double currentHp;
@@ -48,6 +51,15 @@ class EnemyComponent extends CircleComponent {
     anchor = Anchor.center;
     if (path.isNotEmpty) {
       position = path.first.clone();
+    }
+    final assetPath = spriteAssetPath;
+    if (assetPath == null) {
+      return;
+    }
+    try {
+      _sprite = await Sprite.load(assetPath);
+    } catch (_) {
+      _sprite = null;
     }
   }
 
@@ -119,6 +131,21 @@ class EnemyComponent extends CircleComponent {
     isAlive = false;
     onDeath();
     removeFromParent();
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final sprite = _sprite;
+    if (sprite != null) {
+      final size = Vector2.all(radius * 2.4);
+      sprite.render(
+        canvas,
+        position: Vector2(-size.x / 2, -size.y / 2),
+        size: size,
+      );
+      return;
+    }
+    super.render(canvas);
   }
 
   @override

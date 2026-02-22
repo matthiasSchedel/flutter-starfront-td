@@ -15,10 +15,16 @@ class GridComponent extends PositionComponent {
   double tileSize;
   Vector2 gridOffset;
 
-  final Paint _buildablePaint = Paint()..color = const Color(0xFFE5E7EB);
-  final Paint _pathPaint = Paint()..color = const Color(0xFF6B7280);
+  final Paint _groundPaint = Paint()..color = const Color(0xFF0B1220);
+  final Paint _buildableAccentPaint = Paint()
+    ..color = const Color(0xFF1E293B).withValues(alpha: 0.55);
+  final Paint _pathPaint = Paint()..color = const Color(0xFF334155);
+  final Paint _pathBorderPaint = Paint()
+    ..color = const Color(0xFF64748B).withValues(alpha: 0.7)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2;
   final Paint _linePaint = Paint()
-    ..color = const Color(0xFFCBD5E1)
+    ..color = const Color(0xFF334155).withValues(alpha: 0.5)
     ..style = PaintingStyle.stroke
     ..strokeWidth = 1;
 
@@ -29,6 +35,10 @@ class GridComponent extends PositionComponent {
   }
 
   bool isBuildable(GridCoord coord) {
+    return !isPath(coord);
+  }
+
+  bool isDecorativeBuildZone(GridCoord coord) {
     final buildable = mission.buildableZones.expand((zone) => zone);
     return buildable.any(
       (cell) => cell.col == coord.col && cell.row == coord.row,
@@ -56,8 +66,14 @@ class GridComponent extends PositionComponent {
           size,
         );
         final coord = GridCoord(col: col, row: row);
-        final paint = isPath(coord) ? _pathPaint : _buildablePaint;
-        canvas.drawRect(rect, paint);
+        final isPathTile = isPath(coord);
+        canvas.drawRect(rect, _groundPaint);
+        if (isPathTile) {
+          canvas.drawRect(rect, _pathPaint);
+          canvas.drawRect(rect.deflate(2), _pathBorderPaint);
+        } else if (isDecorativeBuildZone(coord)) {
+          canvas.drawRect(rect.deflate(3), _buildableAccentPaint);
+        }
         canvas.drawRect(rect, _linePaint);
       }
     }

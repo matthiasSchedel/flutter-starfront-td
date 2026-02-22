@@ -17,6 +17,7 @@ void main() {
           goldReward: 1,
         ),
         path: [Vector2.zero(), Vector2(600, 0)],
+        spriteAssetPath: null,
         onReachEnd: () {},
         onDeath: () {},
         enemyProvider: () => const [],

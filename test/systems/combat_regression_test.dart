@@ -7,6 +7,7 @@ EnemyComponent _enemy({required EnemyDefinition definition}) {
   return EnemyComponent(
     definition: definition,
     path: [Vector2.zero(), Vector2(100, 0)],
+    spriteAssetPath: null,
     onReachEnd: () {},
     onDeath: () {},
     enemyProvider: () => const [],

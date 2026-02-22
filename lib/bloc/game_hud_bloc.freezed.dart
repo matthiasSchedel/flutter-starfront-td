@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GameHudEvent {
 
- int get gold; int get lives; int get wave;
+ int get gold; int get lives; int get wave; String? get message;
 /// Create a copy of GameHudEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $GameHudEventCopyWith<GameHudEvent> get copyWith => _$GameHudEventCopyWithImpl<G
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameHudEvent&&(identical(other.gold, gold) || other.gold == gold)&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.wave, wave) || other.wave == wave));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameHudEvent&&(identical(other.gold, gold) || other.gold == gold)&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.wave, wave) || other.wave == wave)&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,gold,lives,wave);
+int get hashCode => Object.hash(runtimeType,gold,lives,wave,message);
 
 @override
 String toString() {
-  return 'GameHudEvent(gold: $gold, lives: $lives, wave: $wave)';
+  return 'GameHudEvent(gold: $gold, lives: $lives, wave: $wave, message: $message)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $GameHudEventCopyWith<$Res>  {
   factory $GameHudEventCopyWith(GameHudEvent value, $Res Function(GameHudEvent) _then) = _$GameHudEventCopyWithImpl;
 @useResult
 $Res call({
- int gold, int lives, int wave
+ int gold, int lives, int wave, String? message
 });
 
 
@@ -62,12 +62,13 @@ class _$GameHudEventCopyWithImpl<$Res>
 
 /// Create a copy of GameHudEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? gold = null,Object? lives = null,Object? wave = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? gold = null,Object? lives = null,Object? wave = null,Object? message = freezed,}) {
   return _then(_self.copyWith(
 gold: null == gold ? _self.gold : gold // ignore: cast_nullable_to_non_nullable
 as int,lives: null == lives ? _self.lives : lives // ignore: cast_nullable_to_non_nullable
 as int,wave: null == wave ? _self.wave : wave // ignore: cast_nullable_to_non_nullable
-as int,
+as int,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -149,10 +150,10 @@ return updated(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int gold,  int lives,  int wave)?  updated,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int gold,  int lives,  int wave,  String? message)?  updated,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Updated() when updated != null:
-return updated(_that.gold,_that.lives,_that.wave);case _:
+return updated(_that.gold,_that.lives,_that.wave,_that.message);case _:
   return orElse();
 
 }
@@ -170,10 +171,10 @@ return updated(_that.gold,_that.lives,_that.wave);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int gold,  int lives,  int wave)  updated,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int gold,  int lives,  int wave,  String? message)  updated,}) {final _that = this;
 switch (_that) {
 case _Updated():
-return updated(_that.gold,_that.lives,_that.wave);}
+return updated(_that.gold,_that.lives,_that.wave,_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -187,10 +188,10 @@ return updated(_that.gold,_that.lives,_that.wave);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int gold,  int lives,  int wave)?  updated,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int gold,  int lives,  int wave,  String? message)?  updated,}) {final _that = this;
 switch (_that) {
 case _Updated() when updated != null:
-return updated(_that.gold,_that.lives,_that.wave);case _:
+return updated(_that.gold,_that.lives,_that.wave,_that.message);case _:
   return null;
 
 }
@@ -202,12 +203,13 @@ return updated(_that.gold,_that.lives,_that.wave);case _:
 
 
 class _Updated implements GameHudEvent {
-  const _Updated({required this.gold, required this.lives, required this.wave});
+  const _Updated({required this.gold, required this.lives, required this.wave, this.message});
   
 
 @override final  int gold;
 @override final  int lives;
 @override final  int wave;
+@override final  String? message;
 
 /// Create a copy of GameHudEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -219,16 +221,16 @@ _$UpdatedCopyWith<_Updated> get copyWith => __$UpdatedCopyWithImpl<_Updated>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Updated&&(identical(other.gold, gold) || other.gold == gold)&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.wave, wave) || other.wave == wave));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Updated&&(identical(other.gold, gold) || other.gold == gold)&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.wave, wave) || other.wave == wave)&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,gold,lives,wave);
+int get hashCode => Object.hash(runtimeType,gold,lives,wave,message);
 
 @override
 String toString() {
-  return 'GameHudEvent.updated(gold: $gold, lives: $lives, wave: $wave)';
+  return 'GameHudEvent.updated(gold: $gold, lives: $lives, wave: $wave, message: $message)';
 }
 
 
@@ -239,7 +241,7 @@ abstract mixin class _$UpdatedCopyWith<$Res> implements $GameHudEventCopyWith<$R
   factory _$UpdatedCopyWith(_Updated value, $Res Function(_Updated) _then) = __$UpdatedCopyWithImpl;
 @override @useResult
 $Res call({
- int gold, int lives, int wave
+ int gold, int lives, int wave, String? message
 });
 
 
@@ -256,12 +258,13 @@ class __$UpdatedCopyWithImpl<$Res>
 
 /// Create a copy of GameHudEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? gold = null,Object? lives = null,Object? wave = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? gold = null,Object? lives = null,Object? wave = null,Object? message = freezed,}) {
   return _then(_Updated(
 gold: null == gold ? _self.gold : gold // ignore: cast_nullable_to_non_nullable
 as int,lives: null == lives ? _self.lives : lives // ignore: cast_nullable_to_non_nullable
 as int,wave: null == wave ? _self.wave : wave // ignore: cast_nullable_to_non_nullable
-as int,
+as int,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -271,7 +274,7 @@ as int,
 /// @nodoc
 mixin _$GameHudState {
 
- int get gold; int get lives; int get wave;
+ int get gold; int get lives; int get wave; String? get message;
 /// Create a copy of GameHudState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -282,16 +285,16 @@ $GameHudStateCopyWith<GameHudState> get copyWith => _$GameHudStateCopyWithImpl<G
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameHudState&&(identical(other.gold, gold) || other.gold == gold)&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.wave, wave) || other.wave == wave));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameHudState&&(identical(other.gold, gold) || other.gold == gold)&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.wave, wave) || other.wave == wave)&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,gold,lives,wave);
+int get hashCode => Object.hash(runtimeType,gold,lives,wave,message);
 
 @override
 String toString() {
-  return 'GameHudState(gold: $gold, lives: $lives, wave: $wave)';
+  return 'GameHudState(gold: $gold, lives: $lives, wave: $wave, message: $message)';
 }
 
 
@@ -302,7 +305,7 @@ abstract mixin class $GameHudStateCopyWith<$Res>  {
   factory $GameHudStateCopyWith(GameHudState value, $Res Function(GameHudState) _then) = _$GameHudStateCopyWithImpl;
 @useResult
 $Res call({
- int gold, int lives, int wave
+ int gold, int lives, int wave, String? message
 });
 
 
@@ -319,12 +322,13 @@ class _$GameHudStateCopyWithImpl<$Res>
 
 /// Create a copy of GameHudState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? gold = null,Object? lives = null,Object? wave = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? gold = null,Object? lives = null,Object? wave = null,Object? message = freezed,}) {
   return _then(_self.copyWith(
 gold: null == gold ? _self.gold : gold // ignore: cast_nullable_to_non_nullable
 as int,lives: null == lives ? _self.lives : lives // ignore: cast_nullable_to_non_nullable
 as int,wave: null == wave ? _self.wave : wave // ignore: cast_nullable_to_non_nullable
-as int,
+as int,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -409,10 +413,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int gold,  int lives,  int wave)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int gold,  int lives,  int wave,  String? message)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameHudState() when $default != null:
-return $default(_that.gold,_that.lives,_that.wave);case _:
+return $default(_that.gold,_that.lives,_that.wave,_that.message);case _:
   return orElse();
 
 }
@@ -430,10 +434,10 @@ return $default(_that.gold,_that.lives,_that.wave);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int gold,  int lives,  int wave)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int gold,  int lives,  int wave,  String? message)  $default,) {final _that = this;
 switch (_that) {
 case _GameHudState():
-return $default(_that.gold,_that.lives,_that.wave);case _:
+return $default(_that.gold,_that.lives,_that.wave,_that.message);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -450,10 +454,10 @@ return $default(_that.gold,_that.lives,_that.wave);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int gold,  int lives,  int wave)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int gold,  int lives,  int wave,  String? message)?  $default,) {final _that = this;
 switch (_that) {
 case _GameHudState() when $default != null:
-return $default(_that.gold,_that.lives,_that.wave);case _:
+return $default(_that.gold,_that.lives,_that.wave,_that.message);case _:
   return null;
 
 }
@@ -465,12 +469,13 @@ return $default(_that.gold,_that.lives,_that.wave);case _:
 
 
 class _GameHudState implements GameHudState {
-  const _GameHudState({required this.gold, required this.lives, required this.wave});
+  const _GameHudState({required this.gold, required this.lives, required this.wave, this.message});
   
 
 @override final  int gold;
 @override final  int lives;
 @override final  int wave;
+@override final  String? message;
 
 /// Create a copy of GameHudState
 /// with the given fields replaced by the non-null parameter values.
@@ -482,16 +487,16 @@ _$GameHudStateCopyWith<_GameHudState> get copyWith => __$GameHudStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameHudState&&(identical(other.gold, gold) || other.gold == gold)&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.wave, wave) || other.wave == wave));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameHudState&&(identical(other.gold, gold) || other.gold == gold)&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.wave, wave) || other.wave == wave)&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,gold,lives,wave);
+int get hashCode => Object.hash(runtimeType,gold,lives,wave,message);
 
 @override
 String toString() {
-  return 'GameHudState(gold: $gold, lives: $lives, wave: $wave)';
+  return 'GameHudState(gold: $gold, lives: $lives, wave: $wave, message: $message)';
 }
 
 
@@ -502,7 +507,7 @@ abstract mixin class _$GameHudStateCopyWith<$Res> implements $GameHudStateCopyWi
   factory _$GameHudStateCopyWith(_GameHudState value, $Res Function(_GameHudState) _then) = __$GameHudStateCopyWithImpl;
 @override @useResult
 $Res call({
- int gold, int lives, int wave
+ int gold, int lives, int wave, String? message
 });
 
 
@@ -519,12 +524,13 @@ class __$GameHudStateCopyWithImpl<$Res>
 
 /// Create a copy of GameHudState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? gold = null,Object? lives = null,Object? wave = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? gold = null,Object? lives = null,Object? wave = null,Object? message = freezed,}) {
   return _then(_GameHudState(
 gold: null == gold ? _self.gold : gold // ignore: cast_nullable_to_non_nullable
 as int,lives: null == lives ? _self.lives : lives // ignore: cast_nullable_to_non_nullable
 as int,wave: null == wave ? _self.wave : wave // ignore: cast_nullable_to_non_nullable
-as int,
+as int,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

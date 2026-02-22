@@ -9,6 +9,7 @@ sealed class GameHudEvent with _$GameHudEvent {
     required int gold,
     required int lives,
     required int wave,
+    String? message,
   }) = _Updated;
 }
 
@@ -18,17 +19,23 @@ abstract class GameHudState with _$GameHudState {
     required int gold,
     required int lives,
     required int wave,
+    String? message,
   }) = _GameHudState;
 
   factory GameHudState.initial() =>
-      const GameHudState(gold: 200, lives: 20, wave: 1);
+      const GameHudState(gold: 200, lives: 20, wave: 1, message: null);
 }
 
 class GameHudBloc extends Bloc<GameHudEvent, GameHudState> {
   GameHudBloc() : super(GameHudState.initial()) {
     on<_Updated>((event, emit) {
       emit(
-        state.copyWith(gold: event.gold, lives: event.lives, wave: event.wave),
+        state.copyWith(
+          gold: event.gold,
+          lives: event.lives,
+          wave: event.wave,
+          message: event.message,
+        ),
       );
     });
   }

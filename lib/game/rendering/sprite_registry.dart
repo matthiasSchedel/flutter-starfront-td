@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../../models/faction.dart';
+import '../../models/tower.dart';
 import 'placeholder_sprites.dart';
 
 class SpriteRegistry {
@@ -48,6 +49,52 @@ class SpriteRegistry {
       'assets/ui/commander_${faction.name}.png';
 
   String? resolveAssetPath(String key) => _assetMap[key];
+
+  String? towerBaseAssetPath(String towerId) {
+    return resolveAssetPath('tower:$towerId:t0:base');
+  }
+
+  String? enemyAssetPath({required Faction faction, required String enemyId}) {
+    return resolveAssetPath(enemyAssetKey(enemyId, faction));
+  }
+
+  String? projectileAssetPath(ProjectileFamily family) {
+    final key = switch (family) {
+      ProjectileFamily.bullet || ProjectileFamily.bioUnit => 'bullet',
+      ProjectileFamily.rocket => 'rocket',
+      ProjectileFamily.beam || ProjectileFamily.aoePulse => 'beam',
+      ProjectileFamily.chain => 'chain',
+    };
+    return resolveAssetPath(projectileAssetKey(key));
+  }
+
+  String? effectAssetPath(String effectType) {
+    return resolveAssetPath(effectAssetKey(effectType));
+  }
+
+  Iterable<String> requiredGameplayAssetPaths() sync* {
+    const requiredKeys = <String>[
+      'projectile:bullet',
+      'projectile:rocket',
+      'projectile:beam',
+      'projectile:chain',
+      'effect:explosion',
+      'effect:shield',
+      'enemy:terran:grunt',
+      'enemy:terran:runner',
+      'enemy:terran:tank',
+      'enemy:terran:shielded',
+      'enemy:terran:healer',
+      'enemy:terran:boss',
+    ];
+
+    for (final key in requiredKeys) {
+      final path = resolveAssetPath(key);
+      if (path != null) {
+        yield path;
+      }
+    }
+  }
 
   Color placeholderTowerColor(Faction faction) {
     switch (faction) {

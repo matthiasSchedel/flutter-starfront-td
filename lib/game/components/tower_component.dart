@@ -16,6 +16,9 @@ class TowerComponent extends CircleComponent {
     required this.definition,
     required this.gridCoord,
     required Vector2 center,
+    required this.tileSize,
+    required this.spriteAssetPath,
+    required this.projectileSpriteAssetPath,
     required this.onFire,
     required this.targetingStrategy,
   }) : _currentNodeId = definition.upgradeRoot.id,
@@ -33,10 +36,14 @@ class TowerComponent extends CircleComponent {
   final TowerDefinition definition;
   final TargetingStrategy targetingStrategy;
   final GridCoord gridCoord;
+  final double tileSize;
+  final String? spriteAssetPath;
+  final String? projectileSpriteAssetPath;
   final void Function(ProjectileComponent projectile) onFire;
 
   final Map<String, UpgradeNode> _nodes = <String, UpgradeNode>{};
   String _currentNodeId;
+  Sprite? _sprite;
 
   double _cooldown = 0;
   EnemyComponent? _lastTarget;
@@ -56,6 +63,20 @@ class TowerComponent extends CircleComponent {
   }
 
   bool get canUpgrade => availableUpgrades.isNotEmpty;
+
+  @override
+  Future<void> onLoad() async {
+    await super.onLoad();
+    final path = spriteAssetPath;
+    if (path == null) {
+      return;
+    }
+    try {
+      _sprite = await Sprite.load(path);
+    } catch (_) {
+      _sprite = null;
+    }
+  }
 
   bool upgrade(String nodeId) {
     if (!currentNode.childNodeIds.contains(nodeId)) {
@@ -140,6 +161,7 @@ class TowerComponent extends CircleComponent {
     final target = targetingSystem.findTarget(
       towerPosition: position,
       rangeInTiles: range,
+      tileSize: tileSize,
       enemies: enemies,
       strategy: targetingStrategy,
     );
@@ -229,6 +251,7 @@ class TowerComponent extends CircleComponent {
       damage: finalDamage,
       speed: projectileSpeed,
       start: position,
+      spriteAssetPath: projectileSpriteAssetPath,
       enemyProvider: () => enemies,
       behavior: behavior,
       splashRadius: splashRadius,
@@ -247,6 +270,21 @@ class TowerComponent extends CircleComponent {
     if (_cooldown > 0) {
       _cooldown -= dt;
     }
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final sprite = _sprite;
+    if (sprite != null) {
+      final size = Vector2.all(radius * 2.3);
+      sprite.render(
+        canvas,
+        position: Vector2(-size.x / 2, -size.y / 2),
+        size: size,
+      );
+      return;
+    }
+    super.render(canvas);
   }
 
   static Color _colorFromHex(String value) {

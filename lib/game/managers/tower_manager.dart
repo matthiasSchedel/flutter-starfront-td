@@ -25,6 +25,9 @@ class TowerManager {
     required Vector2 position,
     required Component parent,
     required GridCoord gridCoord,
+    required double tileSize,
+    required String? spriteAssetPath,
+    required String? projectileSpriteAssetPath,
     required void Function(ProjectileComponent projectile) onFire,
   }) {
     if (!economySystem.deductGold(definition.baseCost)) {
@@ -35,6 +38,9 @@ class TowerManager {
       definition: definition,
       gridCoord: gridCoord,
       center: position,
+      tileSize: tileSize,
+      spriteAssetPath: spriteAssetPath,
+      projectileSpriteAssetPath: projectileSpriteAssetPath,
       onFire: onFire,
       targetingStrategy: TargetingStrategy.nearest,
     );

@@ -16,9 +16,13 @@ class PathComponent extends PositionComponent {
   Vector2 gridOffset;
 
   final Paint _pathPaint = Paint()
-    ..color = const Color(0xFF111827).withValues(alpha: 0.35)
+    ..color = const Color(0xFF94A3B8).withValues(alpha: 0.35)
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 3;
+    ..strokeWidth = 4;
+  final Paint _innerPathPaint = Paint()
+    ..color = const Color(0xFF1E293B).withValues(alpha: 0.55)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2;
 
   @override
   void render(Canvas canvas) {
@@ -43,6 +47,7 @@ class PathComponent extends PositionComponent {
         p.lineTo(point.x, point.y);
       }
       canvas.drawPath(p, _pathPaint);
+      canvas.drawPath(p, _innerPathPaint);
     }
   }
 }

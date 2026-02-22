@@ -43,9 +43,14 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
     final mission = MissionConfig.missionById(widget.missionId);
     _game = TdGame(mission: mission, difficulty: widget.difficulty)
-      ..onHudChanged = (gold, lives, wave) {
+      ..onHudChanged = (gold, lives, wave, message) {
         context.read<GameHudBloc>().add(
-          GameHudEvent.updated(gold: gold, lives: lives, wave: wave),
+          GameHudEvent.updated(
+            gold: gold,
+            lives: lives,
+            wave: wave,
+            message: message,
+          ),
         );
         if (mounted) {
           setState(() {});
@@ -110,6 +115,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                   gold: state.gold,
                   lives: state.lives,
                   wave: state.wave,
+                  message: state.message,
                 );
               },
             ),

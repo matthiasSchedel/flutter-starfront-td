@@ -13,6 +13,7 @@ class ProjectileComponent extends CircleComponent {
     required this.damage,
     required this.speed,
     required Vector2 start,
+    this.spriteAssetPath,
     required this.enemyProvider,
     required this.behavior,
     this.splashRadius = 0,
@@ -32,6 +33,7 @@ class ProjectileComponent extends CircleComponent {
   final EnemyComponent target;
   final double damage;
   final double speed;
+  final String? spriteAssetPath;
   final double splashRadius;
   final int remainingPierces;
   final int chainCount;
@@ -41,6 +43,21 @@ class ProjectileComponent extends CircleComponent {
   final String damageType;
   final ProjectileBehavior behavior;
   final List<EnemyComponent> Function() enemyProvider;
+  Sprite? _sprite;
+
+  @override
+  Future<void> onLoad() async {
+    await super.onLoad();
+    final path = spriteAssetPath;
+    if (path == null) {
+      return;
+    }
+    try {
+      _sprite = await Sprite.load(path);
+    } catch (_) {
+      _sprite = null;
+    }
+  }
 
   @override
   void update(double dt) {
@@ -146,5 +163,20 @@ class ProjectileComponent extends CircleComponent {
       _applyDirect(enemy, damage * multiplier);
       multiplier *= 0.75;
     }
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final sprite = _sprite;
+    if (sprite != null) {
+      final size = Vector2.all(radius * 3);
+      sprite.render(
+        canvas,
+        position: Vector2(-size.x / 2, -size.y / 2),
+        size: size,
+      );
+      return;
+    }
+    super.render(canvas);
   }
 }

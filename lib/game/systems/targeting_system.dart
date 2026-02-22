@@ -10,6 +10,7 @@ class TargetingSystem {
   EnemyComponent? findTarget({
     required Vector2 towerPosition,
     required double rangeInTiles,
+    required double tileSize,
     required List<EnemyComponent> enemies,
     required TargetingStrategy strategy,
   }) {
@@ -19,7 +20,7 @@ class TargetingSystem {
             return false;
           }
           return enemy.position.distanceTo(towerPosition) <=
-              (rangeInTiles * 32);
+              (rangeInTiles * tileSize);
         })
         .toList(growable: false);
 
