@@ -293,7 +293,7 @@ as int,
 /// @nodoc
 mixin _$PlayerProfile {
 
- int get techPoints; Faction get selectedFaction; Map<String, MissionProgress> get missionProgress; Map<String, int> get labUpgrades; Map<String, String> get towerBranchChoices;
+ int get techPoints; Faction get selectedFaction; Difficulty get selectedDifficulty; Map<String, MissionProgress> get missionProgress; Map<String, int> get labUpgrades; Map<String, String> get towerBranchChoices;
 /// Create a copy of PlayerProfile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -306,16 +306,16 @@ $PlayerProfileCopyWith<PlayerProfile> get copyWith => _$PlayerProfileCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerProfile&&(identical(other.techPoints, techPoints) || other.techPoints == techPoints)&&(identical(other.selectedFaction, selectedFaction) || other.selectedFaction == selectedFaction)&&const DeepCollectionEquality().equals(other.missionProgress, missionProgress)&&const DeepCollectionEquality().equals(other.labUpgrades, labUpgrades)&&const DeepCollectionEquality().equals(other.towerBranchChoices, towerBranchChoices));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerProfile&&(identical(other.techPoints, techPoints) || other.techPoints == techPoints)&&(identical(other.selectedFaction, selectedFaction) || other.selectedFaction == selectedFaction)&&(identical(other.selectedDifficulty, selectedDifficulty) || other.selectedDifficulty == selectedDifficulty)&&const DeepCollectionEquality().equals(other.missionProgress, missionProgress)&&const DeepCollectionEquality().equals(other.labUpgrades, labUpgrades)&&const DeepCollectionEquality().equals(other.towerBranchChoices, towerBranchChoices));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,techPoints,selectedFaction,const DeepCollectionEquality().hash(missionProgress),const DeepCollectionEquality().hash(labUpgrades),const DeepCollectionEquality().hash(towerBranchChoices));
+int get hashCode => Object.hash(runtimeType,techPoints,selectedFaction,selectedDifficulty,const DeepCollectionEquality().hash(missionProgress),const DeepCollectionEquality().hash(labUpgrades),const DeepCollectionEquality().hash(towerBranchChoices));
 
 @override
 String toString() {
-  return 'PlayerProfile(techPoints: $techPoints, selectedFaction: $selectedFaction, missionProgress: $missionProgress, labUpgrades: $labUpgrades, towerBranchChoices: $towerBranchChoices)';
+  return 'PlayerProfile(techPoints: $techPoints, selectedFaction: $selectedFaction, selectedDifficulty: $selectedDifficulty, missionProgress: $missionProgress, labUpgrades: $labUpgrades, towerBranchChoices: $towerBranchChoices)';
 }
 
 
@@ -326,7 +326,7 @@ abstract mixin class $PlayerProfileCopyWith<$Res>  {
   factory $PlayerProfileCopyWith(PlayerProfile value, $Res Function(PlayerProfile) _then) = _$PlayerProfileCopyWithImpl;
 @useResult
 $Res call({
- int techPoints, Faction selectedFaction, Map<String, MissionProgress> missionProgress, Map<String, int> labUpgrades, Map<String, String> towerBranchChoices
+ int techPoints, Faction selectedFaction, Difficulty selectedDifficulty, Map<String, MissionProgress> missionProgress, Map<String, int> labUpgrades, Map<String, String> towerBranchChoices
 });
 
 
@@ -343,11 +343,12 @@ class _$PlayerProfileCopyWithImpl<$Res>
 
 /// Create a copy of PlayerProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? techPoints = null,Object? selectedFaction = null,Object? missionProgress = null,Object? labUpgrades = null,Object? towerBranchChoices = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? techPoints = null,Object? selectedFaction = null,Object? selectedDifficulty = null,Object? missionProgress = null,Object? labUpgrades = null,Object? towerBranchChoices = null,}) {
   return _then(_self.copyWith(
 techPoints: null == techPoints ? _self.techPoints : techPoints // ignore: cast_nullable_to_non_nullable
 as int,selectedFaction: null == selectedFaction ? _self.selectedFaction : selectedFaction // ignore: cast_nullable_to_non_nullable
-as Faction,missionProgress: null == missionProgress ? _self.missionProgress : missionProgress // ignore: cast_nullable_to_non_nullable
+as Faction,selectedDifficulty: null == selectedDifficulty ? _self.selectedDifficulty : selectedDifficulty // ignore: cast_nullable_to_non_nullable
+as Difficulty,missionProgress: null == missionProgress ? _self.missionProgress : missionProgress // ignore: cast_nullable_to_non_nullable
 as Map<String, MissionProgress>,labUpgrades: null == labUpgrades ? _self.labUpgrades : labUpgrades // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,towerBranchChoices: null == towerBranchChoices ? _self.towerBranchChoices : towerBranchChoices // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,
@@ -435,10 +436,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int techPoints,  Faction selectedFaction,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades,  Map<String, String> towerBranchChoices)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int techPoints,  Faction selectedFaction,  Difficulty selectedDifficulty,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades,  Map<String, String> towerBranchChoices)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlayerProfile() when $default != null:
-return $default(_that.techPoints,_that.selectedFaction,_that.missionProgress,_that.labUpgrades,_that.towerBranchChoices);case _:
+return $default(_that.techPoints,_that.selectedFaction,_that.selectedDifficulty,_that.missionProgress,_that.labUpgrades,_that.towerBranchChoices);case _:
   return orElse();
 
 }
@@ -456,10 +457,10 @@ return $default(_that.techPoints,_that.selectedFaction,_that.missionProgress,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int techPoints,  Faction selectedFaction,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades,  Map<String, String> towerBranchChoices)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int techPoints,  Faction selectedFaction,  Difficulty selectedDifficulty,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades,  Map<String, String> towerBranchChoices)  $default,) {final _that = this;
 switch (_that) {
 case _PlayerProfile():
-return $default(_that.techPoints,_that.selectedFaction,_that.missionProgress,_that.labUpgrades,_that.towerBranchChoices);case _:
+return $default(_that.techPoints,_that.selectedFaction,_that.selectedDifficulty,_that.missionProgress,_that.labUpgrades,_that.towerBranchChoices);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -476,10 +477,10 @@ return $default(_that.techPoints,_that.selectedFaction,_that.missionProgress,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int techPoints,  Faction selectedFaction,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades,  Map<String, String> towerBranchChoices)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int techPoints,  Faction selectedFaction,  Difficulty selectedDifficulty,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades,  Map<String, String> towerBranchChoices)?  $default,) {final _that = this;
 switch (_that) {
 case _PlayerProfile() when $default != null:
-return $default(_that.techPoints,_that.selectedFaction,_that.missionProgress,_that.labUpgrades,_that.towerBranchChoices);case _:
+return $default(_that.techPoints,_that.selectedFaction,_that.selectedDifficulty,_that.missionProgress,_that.labUpgrades,_that.towerBranchChoices);case _:
   return null;
 
 }
@@ -491,11 +492,12 @@ return $default(_that.techPoints,_that.selectedFaction,_that.missionProgress,_th
 @JsonSerializable()
 
 class _PlayerProfile implements PlayerProfile {
-  const _PlayerProfile({required this.techPoints, required this.selectedFaction, final  Map<String, MissionProgress> missionProgress = const <String, MissionProgress>{}, final  Map<String, int> labUpgrades = const <String, int>{}, final  Map<String, String> towerBranchChoices = const <String, String>{}}): _missionProgress = missionProgress,_labUpgrades = labUpgrades,_towerBranchChoices = towerBranchChoices;
+  const _PlayerProfile({required this.techPoints, required this.selectedFaction, this.selectedDifficulty = Difficulty.normal, final  Map<String, MissionProgress> missionProgress = const <String, MissionProgress>{}, final  Map<String, int> labUpgrades = const <String, int>{}, final  Map<String, String> towerBranchChoices = const <String, String>{}}): _missionProgress = missionProgress,_labUpgrades = labUpgrades,_towerBranchChoices = towerBranchChoices;
   factory _PlayerProfile.fromJson(Map<String, dynamic> json) => _$PlayerProfileFromJson(json);
 
 @override final  int techPoints;
 @override final  Faction selectedFaction;
+@override@JsonKey() final  Difficulty selectedDifficulty;
  final  Map<String, MissionProgress> _missionProgress;
 @override@JsonKey() Map<String, MissionProgress> get missionProgress {
   if (_missionProgress is EqualUnmodifiableMapView) return _missionProgress;
@@ -531,16 +533,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerProfile&&(identical(other.techPoints, techPoints) || other.techPoints == techPoints)&&(identical(other.selectedFaction, selectedFaction) || other.selectedFaction == selectedFaction)&&const DeepCollectionEquality().equals(other._missionProgress, _missionProgress)&&const DeepCollectionEquality().equals(other._labUpgrades, _labUpgrades)&&const DeepCollectionEquality().equals(other._towerBranchChoices, _towerBranchChoices));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerProfile&&(identical(other.techPoints, techPoints) || other.techPoints == techPoints)&&(identical(other.selectedFaction, selectedFaction) || other.selectedFaction == selectedFaction)&&(identical(other.selectedDifficulty, selectedDifficulty) || other.selectedDifficulty == selectedDifficulty)&&const DeepCollectionEquality().equals(other._missionProgress, _missionProgress)&&const DeepCollectionEquality().equals(other._labUpgrades, _labUpgrades)&&const DeepCollectionEquality().equals(other._towerBranchChoices, _towerBranchChoices));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,techPoints,selectedFaction,const DeepCollectionEquality().hash(_missionProgress),const DeepCollectionEquality().hash(_labUpgrades),const DeepCollectionEquality().hash(_towerBranchChoices));
+int get hashCode => Object.hash(runtimeType,techPoints,selectedFaction,selectedDifficulty,const DeepCollectionEquality().hash(_missionProgress),const DeepCollectionEquality().hash(_labUpgrades),const DeepCollectionEquality().hash(_towerBranchChoices));
 
 @override
 String toString() {
-  return 'PlayerProfile(techPoints: $techPoints, selectedFaction: $selectedFaction, missionProgress: $missionProgress, labUpgrades: $labUpgrades, towerBranchChoices: $towerBranchChoices)';
+  return 'PlayerProfile(techPoints: $techPoints, selectedFaction: $selectedFaction, selectedDifficulty: $selectedDifficulty, missionProgress: $missionProgress, labUpgrades: $labUpgrades, towerBranchChoices: $towerBranchChoices)';
 }
 
 
@@ -551,7 +553,7 @@ abstract mixin class _$PlayerProfileCopyWith<$Res> implements $PlayerProfileCopy
   factory _$PlayerProfileCopyWith(_PlayerProfile value, $Res Function(_PlayerProfile) _then) = __$PlayerProfileCopyWithImpl;
 @override @useResult
 $Res call({
- int techPoints, Faction selectedFaction, Map<String, MissionProgress> missionProgress, Map<String, int> labUpgrades, Map<String, String> towerBranchChoices
+ int techPoints, Faction selectedFaction, Difficulty selectedDifficulty, Map<String, MissionProgress> missionProgress, Map<String, int> labUpgrades, Map<String, String> towerBranchChoices
 });
 
 
@@ -568,11 +570,12 @@ class __$PlayerProfileCopyWithImpl<$Res>
 
 /// Create a copy of PlayerProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? techPoints = null,Object? selectedFaction = null,Object? missionProgress = null,Object? labUpgrades = null,Object? towerBranchChoices = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? techPoints = null,Object? selectedFaction = null,Object? selectedDifficulty = null,Object? missionProgress = null,Object? labUpgrades = null,Object? towerBranchChoices = null,}) {
   return _then(_PlayerProfile(
 techPoints: null == techPoints ? _self.techPoints : techPoints // ignore: cast_nullable_to_non_nullable
 as int,selectedFaction: null == selectedFaction ? _self.selectedFaction : selectedFaction // ignore: cast_nullable_to_non_nullable
-as Faction,missionProgress: null == missionProgress ? _self._missionProgress : missionProgress // ignore: cast_nullable_to_non_nullable
+as Faction,selectedDifficulty: null == selectedDifficulty ? _self.selectedDifficulty : selectedDifficulty // ignore: cast_nullable_to_non_nullable
+as Difficulty,missionProgress: null == missionProgress ? _self._missionProgress : missionProgress // ignore: cast_nullable_to_non_nullable
 as Map<String, MissionProgress>,labUpgrades: null == labUpgrades ? _self._labUpgrades : labUpgrades // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,towerBranchChoices: null == towerBranchChoices ? _self._towerBranchChoices : towerBranchChoices // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,

@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hive/hive.dart';
 
 import 'faction.dart';
+import 'mission.dart';
 
 part 'player_profile.freezed.dart';
 part 'player_profile.g.dart';
@@ -24,6 +25,7 @@ abstract class PlayerProfile with _$PlayerProfile {
   const factory PlayerProfile({
     required int techPoints,
     required Faction selectedFaction,
+    @Default(Difficulty.normal) Difficulty selectedDifficulty,
     @Default(<String, MissionProgress>{})
     Map<String, MissionProgress> missionProgress,
     @Default(<String, int>{}) Map<String, int> labUpgrades,

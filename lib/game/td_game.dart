@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +10,8 @@ import '../models/enemy.dart';
 import '../models/mission.dart';
 import '../models/tower.dart';
 import '../models/wave.dart';
+import '../services/analytics_service.dart';
+import '../services/audio_service.dart';
 import '../utils/grid_utils.dart';
 import 'components/damage_number_component.dart';
 import 'components/effect_component.dart';
@@ -46,12 +50,20 @@ class _SlowField {
 }
 
 class TdGame extends FlameGame with TapCallbacks {
-  TdGame({Mission? mission, Difficulty? difficulty})
-    : mission = mission ?? MissionConfig.phaseOneMission,
-      difficulty = difficulty ?? Difficulty.normal;
+  TdGame({
+    Mission? mission,
+    Difficulty? difficulty,
+    AudioService? audioService,
+    AnalyticsService? analyticsService,
+  }) : audioService = audioService ?? AudioService(),
+       analyticsService = analyticsService ?? AnalyticsService(),
+       mission = mission ?? MissionConfig.phaseOneMission,
+       difficulty = difficulty ?? Difficulty.normal;
 
   final Mission mission;
   final Difficulty difficulty;
+  final AudioService audioService;
+  final AnalyticsService analyticsService;
 
   late final SpriteRegistry spriteRegistry;
   late final GridComponent gridComponent;
@@ -137,6 +149,17 @@ class TdGame extends FlameGame with TapCallbacks {
         ? availableTowers.first.id
         : null;
     waveSystem.start();
+    unawaited(audioService.playMusic('mission_loop'));
+    unawaited(
+      analyticsService.trackEvent(
+        'mission_started',
+        params: {
+          'mission_id': mission.id,
+          'difficulty': difficulty.name,
+          'faction': mission.playerFaction.name,
+        },
+      ),
+    );
     _emitHud();
   }
 
@@ -166,6 +189,7 @@ class TdGame extends FlameGame with TapCallbacks {
     }
     final upgraded = towerManager.upgradeTower(selected, nodeId);
     if (upgraded) {
+      unawaited(audioService.playSfx('tower_upgrade'));
       onTowerSelected?.call(selected);
       _emitHud();
     }
@@ -190,6 +214,18 @@ class TdGame extends FlameGame with TapCallbacks {
       remainingTime: remaining,
       waveNumber: waveSystem.currentWaveNumber,
     );
+    unawaited(audioService.playSfx('wave_early_send'));
+    unawaited(
+      analyticsService.trackEvent(
+        'wave_early_sent',
+        params: {
+          'mission_id': mission.id,
+          'wave': waveSystem.currentWaveNumber,
+          'remaining_time': remaining,
+          'bonus': bonus,
+        },
+      ),
+    );
     _emitHud();
     return bonus;
   }
@@ -209,6 +245,17 @@ class TdGame extends FlameGame with TapCallbacks {
       for (final enemy in enemyManager.enemies) {
         enemy.applyStun(2);
       }
+      unawaited(audioService.playSfx('ability_emp_burst'));
+      unawaited(
+        analyticsService.trackEvent(
+          'ability_used',
+          params: {
+            'mission_id': mission.id,
+            'ability_id': abilityId,
+            'targeted': false,
+          },
+        ),
+      );
       return true;
     }
 
@@ -223,6 +270,7 @@ class TdGame extends FlameGame with TapCallbacks {
     }
     final refund = towerManager.sellTower(selected);
     if (refund != null) {
+      unawaited(audioService.playSfx('tower_sell'));
       _selectedTower = null;
       onTowerSelected?.call(null);
       _emitHud();
@@ -464,6 +512,7 @@ class TdGame extends FlameGame with TapCallbacks {
     );
 
     if (placed) {
+      unawaited(audioService.playSfx('tower_place'));
       _selectedTower = towerManager.towerAt(gridCoord);
       onTowerSelected?.call(_selectedTower);
       _emitHud();
@@ -488,6 +537,17 @@ class TdGame extends FlameGame with TapCallbacks {
         _orbitalStrikes.add(
           _DelayedOrbitalStrike(position: canvasPosition.clone(), delay: 1),
         );
+        unawaited(audioService.playSfx('ability_orbital_strike'));
+        unawaited(
+          analyticsService.trackEvent(
+            'ability_used',
+            params: {
+              'mission_id': mission.id,
+              'ability_id': abilityId,
+              'targeted': true,
+            },
+          ),
+        );
         return true;
       case 'slow_field':
         if (!abilitySystem.trigger('slow_field', 30)) {
@@ -498,6 +558,17 @@ class TdGame extends FlameGame with TapCallbacks {
             position: canvasPosition.clone(),
             radius: 90,
             remaining: 5,
+          ),
+        );
+        unawaited(audioService.playSfx('ability_slow_field'));
+        unawaited(
+          analyticsService.trackEvent(
+            'ability_used',
+            params: {
+              'mission_id': mission.id,
+              'ability_id': abilityId,
+              'targeted': true,
+            },
           ),
         );
         return true;
@@ -513,6 +584,17 @@ class TdGame extends FlameGame with TapCallbacks {
         economySystem.addGold(tower.totalInvestedGold - refund);
         _selectedTower = null;
         onTowerSelected?.call(null);
+        unawaited(audioService.playSfx('ability_repair_drone'));
+        unawaited(
+          analyticsService.trackEvent(
+            'ability_used',
+            params: {
+              'mission_id': mission.id,
+              'ability_id': abilityId,
+              'targeted': true,
+            },
+          ),
+        );
         return true;
       default:
         return false;
@@ -565,11 +647,25 @@ class TdGame extends FlameGame with TapCallbacks {
       final stars = livesLost == 0 ? 3 : (livesLost <= 10 ? 2 : 1);
       final difficultyModifier = mission.difficulties[difficulty]!;
       latestStars = stars;
-      latestTechPoints = (stars * 10 * difficultyModifier.techPointMultiplier).round();
+      latestTechPoints = (stars * 10 * difficultyModifier.techPointMultiplier)
+          .round();
     } else {
       latestStars = 0;
       latestTechPoints = 0;
     }
+    unawaited(audioService.stopMusic());
+    unawaited(
+      analyticsService.trackEvent(
+        'mission_finished',
+        params: {
+          'mission_id': mission.id,
+          'difficulty': difficulty.name,
+          'victory': victory,
+          'stars': latestStars,
+          'tech_points': latestTechPoints,
+        },
+      ),
+    );
     onMissionComplete?.call(victory);
   }
 }

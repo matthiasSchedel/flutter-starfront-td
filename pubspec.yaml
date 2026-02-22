@@ -79,6 +79,20 @@ flutter:
   assets:
     - assets/sprites/
     - assets/ui/
+    - assets/branding/
+
+flutter_launcher_icons:
+  ios: true
+  android: false
+  image_path: assets/branding/app_icon.png
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#020617"
+  image: assets/branding/splash_logo.png
+  ios: true
+  android: false
+  web: false
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

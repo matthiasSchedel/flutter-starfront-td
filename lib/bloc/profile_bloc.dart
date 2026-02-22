@@ -68,6 +68,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     emit(
       state.copyWith(
         selectedFaction: profile.selectedFaction,
+        selectedDifficulty: profile.selectedDifficulty,
         techPoints: profile.techPoints,
         missionProgress: profile.missionProgress,
         labUpgrades: profile.labUpgrades,
@@ -169,6 +170,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     final profile = PlayerProfile(
       techPoints: state.techPoints,
       selectedFaction: state.selectedFaction,
+      selectedDifficulty: state.selectedDifficulty,
       missionProgress: state.missionProgress,
       labUpgrades: state.labUpgrades,
       towerBranchChoices: const {},
