@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../config/feature_flags.dart';
+import '../config/mission_config.dart';
 import '../models/faction.dart';
 import '../utils/faction_visuals.dart';
 
@@ -113,13 +115,14 @@ class MainMenuScreen extends StatelessWidget {
                           children: [
                             FilledButton.icon(
                               style: FilledButton.styleFrom(
+                                minimumSize: const Size(220, 60),
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 22,
-                                  vertical: 16,
+                                  horizontal: 28,
+                                  vertical: 20,
                                 ),
                               ),
                               onPressed: () => context.push('/factions'),
-                              icon: const Icon(Icons.rocket_launch),
+                              icon: const Icon(Icons.rocket_launch, size: 28),
                               label: const Text('Campaign'),
                             ),
                             const SizedBox(width: 12),
@@ -134,6 +137,21 @@ class MainMenuScreen extends StatelessWidget {
                               icon: const Icon(Icons.menu_book),
                               label: const Text('Tower Codex'),
                             ),
+                            if (FeatureFlags.debugTestScenario) ...[
+                              const SizedBox(width: 12),
+                              Tooltip(
+                                message: 'Launch placement test scenario',
+                                child: IconButton.filledTonal(
+                                  key: const ValueKey(
+                                    'main_menu_debug_test_button',
+                                  ),
+                                  onPressed: () => context.push(
+                                    '/game?mission=${MissionConfig.phaseOneMission.id}&difficulty=normal&preset=placement',
+                                  ),
+                                  icon: const Icon(Icons.bug_report),
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ],
@@ -158,18 +176,38 @@ class _FactionTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: accentColorForFaction(faction).withValues(alpha: 0.18),
         border: Border.all(color: accentColorForFaction(faction)),
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w700,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: Image.asset(
+              commanderAssetForFaction(faction),
+              width: 22,
+              height: 22,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Icon(
+                Icons.shield,
+                color: accentColorForFaction(faction),
+                size: 18,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     );
   }

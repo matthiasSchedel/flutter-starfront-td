@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:starfront_td/bloc/game_hud_bloc.dart';
 import 'package:starfront_td/bloc/mission_flow_bloc.dart';
 import 'package:starfront_td/bloc/profile_bloc.dart';
@@ -46,6 +46,10 @@ void main() {
 
     expect(find.byKey(const ValueKey('tablet_bottom_panel')), findsOneWidget);
     expect(find.byKey(const ValueKey('phone_bottom_overlay')), findsNothing);
+    final panelSize = tester.getSize(
+      find.byKey(const ValueKey('tablet_bottom_panel')),
+    );
+    expect(panelSize.height, lessThan(180));
   });
 
   testWidgets('game screen uses phone overlay on iPhone-like size', (
@@ -94,5 +98,21 @@ void main() {
     tester.view.physicalSize = const Size(1366, 1024);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('codex_grid')), findsOneWidget);
+  });
+
+  testWidgets('tower codex shows tower and unit sections with cards', (
+    tester,
+  ) async {
+    await setViewport(tester, const Size(1366, 1024));
+    await tester.pumpWidget(const MaterialApp(home: TowerCodexScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tower Arsenal'), findsOneWidget);
+    expect(find.text('Enemy Units'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('codex_tower_card_terran_gatling')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('codex_unit_card_grunt')), findsOneWidget);
   });
 }

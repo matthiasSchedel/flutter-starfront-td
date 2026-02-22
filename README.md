@@ -24,7 +24,7 @@ Starfront TD ships a full 30-mission campaign with faction-based towers, branchi
 - 3 factions, 6 tower bases, branching upgrade paths
 - 30 authored missions with deterministic generated config
 - Enemy archetypes with resistances, healer/shield/boss behavior
-- Early-send wave overlap, global abilities, economy progression
+- Manual early-send wave overlap, global abilities, economy progression
 - Hive persistence for profile/progression/unlocks
 - Generated art pipeline with sprite manifest fallback behavior
 
@@ -39,6 +39,13 @@ dart run build_runner build --delete-conflicting-outputs
 
 ```bash
 flutter run
+```
+
+Debug test scenario icon visibility (enabled by default):
+
+```bash
+flutter run --dart-define=DEBUG_TEST_SCENARIO=true
+flutter run --dart-define=DEBUG_TEST_SCENARIO=false
 ```
 
 ## Verification

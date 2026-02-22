@@ -78,9 +78,17 @@ class WaveSystem {
 
     if (_nextWaveCountdown > 0) {
       _nextWaveCountdown -= dt;
-      if (_nextWaveCountdown <= 0 && _nextWaveToStart < waves.length) {
+      if (_nextWaveCountdown <= 0 &&
+          _nextWaveToStart < waves.length &&
+          _activeRuntimes.isEmpty) {
         _startNextWave();
       }
+    }
+
+    if (_nextWaveCountdown <= 0 &&
+        _nextWaveToStart < waves.length &&
+        _activeRuntimes.isEmpty) {
+      _startNextWave();
     }
 
     final runtimes = List<_WaveRuntime>.from(_activeRuntimes);

@@ -73,7 +73,12 @@ class StarfrontTdApp extends StatelessWidget {
           final difficulty = _difficultyFromQuery(
             state.uri.queryParameters['difficulty'],
           );
-          return GameScreen(missionId: missionId, difficulty: difficulty);
+          final preset = state.uri.queryParameters['preset'];
+          return GameScreen(
+            missionId: missionId,
+            difficulty: difficulty,
+            preset: preset,
+          );
         },
       ),
       GoRoute(

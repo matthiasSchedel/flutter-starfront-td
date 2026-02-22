@@ -22,10 +22,12 @@ class GameScreen extends StatefulWidget {
     super.key,
     required this.missionId,
     required this.difficulty,
+    this.preset,
   });
 
   final String missionId;
   final Difficulty difficulty;
+  final String? preset;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -41,7 +43,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
 
-    final mission = MissionConfig.missionById(widget.missionId);
+    final baseMission = MissionConfig.missionById(widget.missionId);
+    final mission = widget.preset == 'placement'
+        ? MissionConfig.placementTestPreset(baseMission: baseMission)
+        : baseMission;
     _game = TdGame(mission: mission, difficulty: widget.difficulty)
       ..onHudChanged = (gold, lives, wave, message) {
         context.read<GameHudBloc>().add(
@@ -161,52 +166,58 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         width: double.infinity,
         color: const Color(0xCC020617),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Row(
-          children: [
-            Expanded(
-              flex: 2,
-              child: TowerSelector(
-                towers: towers,
-                selectedTowerId: activeTowerId,
-                thumbnailFor: (tower) => _game.isLoaded
-                    ? _game.spriteRegistry.towerBaseAssetPath(tower.id)
-                    : null,
-                onSelected: (tower) {
-                  setState(() => _selectedTowerId = tower.id);
-                  _game.selectTowerDefinition(tower.id);
-                },
-              ),
+        child: SafeArea(
+          top: false,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 104, maxHeight: 132),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TowerSelector(
+                    towers: towers,
+                    selectedTowerId: activeTowerId,
+                    thumbnailFor: (tower) => _game.isLoaded
+                        ? _game.spriteRegistry.towerBaseAssetPath(tower.id)
+                        : null,
+                    onSelected: (tower) {
+                      setState(() => _selectedTowerId = tower.id);
+                      _game.selectTowerDefinition(tower.id);
+                    },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TowerInfoPanel(
+                    title: _selectedTower == null
+                        ? 'Select a tower on the grid'
+                        : '${_selectedTower!.definition.name} T${_selectedTower!.currentNode.tier}',
+                    upgradeButtons:
+                        _selectedTower?.availableUpgrades
+                            .map(
+                              (node) => FilledButton(
+                                onPressed: () {
+                                  _game.upgradeSelectedTower(node.id);
+                                  setState(() {});
+                                },
+                                child: Text('${node.name} (${node.goldCost})'),
+                              ),
+                            )
+                            .toList(growable: false) ??
+                        const [],
+                    onSell: _selectedTower == null
+                        ? null
+                        : () {
+                            _game.sellSelectedTower();
+                            setState(() => _selectedTower = null);
+                          },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                _buildRightButtons(context),
+              ],
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: TowerInfoPanel(
-                title: _selectedTower == null
-                    ? 'Select a tower on the grid'
-                    : '${_selectedTower!.definition.name} T${_selectedTower!.currentNode.tier}',
-                upgradeButtons:
-                    _selectedTower?.availableUpgrades
-                        .map(
-                          (node) => FilledButton(
-                            onPressed: () {
-                              _game.upgradeSelectedTower(node.id);
-                              setState(() {});
-                            },
-                            child: Text('${node.name} (${node.goldCost})'),
-                          ),
-                        )
-                        .toList(growable: false) ??
-                    const [],
-                onSell: _selectedTower == null
-                    ? null
-                    : () {
-                        _game.sellSelectedTower();
-                        setState(() => _selectedTower = null);
-                      },
-              ),
-            ),
-            const SizedBox(width: 12),
-            _buildRightButtons(context),
-          ],
+          ),
         ),
       ),
     );

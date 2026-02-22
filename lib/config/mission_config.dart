@@ -18,4 +18,36 @@ class MissionConfig {
         .where((mission) => mission.playerFaction == faction)
         .toList(growable: false);
   }
+
+  static Mission placementTestPreset({required Mission baseMission}) {
+    final tunedWaves = baseMission.waves
+        .take(3)
+        .map(
+          (wave) => wave.copyWith(
+            groups: wave.groups
+                .map(
+                  (group) => group.copyWith(
+                    count: group.count > 4 ? 4 : group.count,
+                    spawnInterval: group.spawnInterval < 0.9
+                        ? 0.9
+                        : group.spawnInterval,
+                  ),
+                )
+                .toList(growable: false),
+            timeBetweenGroups: 2.5,
+          ),
+        )
+        .toList(growable: false);
+
+    return baseMission.copyWith(
+      id: '${baseMission.id}_placement',
+      name: '${baseMission.name} (Placement Test)',
+      briefingText:
+          'Debug scenario for placement and menu verification with reduced wave pressure.',
+      startingGold: baseMission.startingGold < 900
+          ? 900
+          : baseMission.startingGold,
+      waves: tunedWaves.isEmpty ? baseMission.waves : tunedWaves,
+    );
+  }
 }
