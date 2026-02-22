@@ -43,7 +43,6 @@ dependencies:
   freezed_annotation: ^3.1.0
   json_annotation: ^4.11.0
   intl: ^0.20.2
-  flame_audio: ^2.11.14
   flutter_dotenv: ^6.0.0
 
 dev_dependencies:
