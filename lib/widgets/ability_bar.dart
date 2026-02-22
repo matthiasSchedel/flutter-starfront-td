@@ -19,22 +19,27 @@ class AbilityBar extends StatelessWidget {
       ('emp_burst', 'EMP'),
     ];
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final (id, label) in abilities)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: FilledButton(
-              onPressed: cooldownFor(id) > 0 ? null : () => onAbilityTapped(id),
-              child: Text(
-                cooldownFor(id) > 0
-                    ? '$label ${cooldownFor(id).toStringAsFixed(0)}s'
-                    : label,
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (id, label) in abilities)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: FilledButton(
+                onPressed: cooldownFor(id) > 0
+                    ? null
+                    : () => onAbilityTapped(id),
+                child: Text(
+                  cooldownFor(id) > 0
+                      ? '$label ${cooldownFor(id).toStringAsFixed(0)}s'
+                      : label,
+                ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
