@@ -168,6 +168,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               child: TowerSelector(
                 towers: towers,
                 selectedTowerId: activeTowerId,
+                thumbnailFor: (tower) => _game.isLoaded
+                    ? _game.spriteRegistry.towerBaseAssetPath(tower.id)
+                    : null,
                 onSelected: (tower) {
                   setState(() => _selectedTowerId = tower.id);
                   _game.selectTowerDefinition(tower.id);
@@ -226,6 +229,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               child: TowerSelector(
                 towers: towers,
                 selectedTowerId: activeTowerId,
+                thumbnailFor: (tower) => _game.isLoaded
+                    ? _game.spriteRegistry.towerBaseAssetPath(tower.id)
+                    : null,
                 onSelected: (tower) {
                   setState(() => _selectedTowerId = tower.id);
                   _game.selectTowerDefinition(tower.id);

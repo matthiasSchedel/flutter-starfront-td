@@ -21,7 +21,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Campaign Map'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.play_arrow).first);
+    await tester.tap(find.text('Terran Mission 1'));
     await tester.pumpAndSettle();
     expect(find.text('Deploy'), findsOneWidget);
 
