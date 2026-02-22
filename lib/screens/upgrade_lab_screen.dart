@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../bloc/profile_bloc.dart';
 import '../config/upgrade_lab_config.dart';
+import '../utils/navigation_utils.dart';
 
 class UpgradeLabScreen extends StatelessWidget {
   const UpgradeLabScreen({super.key});
@@ -12,7 +14,19 @@ class UpgradeLabScreen extends StatelessWidget {
     return BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, profile) {
         return Scaffold(
-          appBar: AppBar(title: const Text('Upgrade Lab')),
+          appBar: AppBar(
+            leading: IconButton(
+              onPressed: () => popOrGo(context, '/campaign'),
+              icon: const Icon(Icons.arrow_back),
+            ),
+            title: const Text('Upgrade Lab'),
+            actions: [
+              IconButton(
+                onPressed: () => context.go('/'),
+                icon: const Icon(Icons.home),
+              ),
+            ],
+          ),
           body: ListView(
             children: [
               ListTile(

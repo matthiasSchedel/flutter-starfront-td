@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../bloc/profile_bloc.dart';
 import '../models/faction.dart';
+import '../utils/navigation_utils.dart';
 
 class FactionSelectScreen extends StatelessWidget {
   const FactionSelectScreen({super.key});
@@ -11,7 +12,19 @@ class FactionSelectScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Choose Faction')),
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () => popOrGo(context, '/'),
+          icon: const Icon(Icons.arrow_back),
+        ),
+        title: const Text('Choose Faction'),
+        actions: [
+          IconButton(
+            onPressed: () => context.go('/'),
+            icon: const Icon(Icons.home),
+          ),
+        ],
+      ),
       body: GridView.count(
         crossAxisCount: 3,
         padding: const EdgeInsets.all(24),
@@ -23,7 +36,7 @@ class FactionSelectScreen extends StatelessWidget {
                     context.read<ProfileBloc>().add(
                       ProfileEvent.selectFaction(faction),
                     );
-                    context.go('/campaign');
+                    context.push('/campaign');
                   },
                   child: Center(
                     child: Text(

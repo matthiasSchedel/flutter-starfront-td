@@ -10,6 +10,7 @@ import '../config/mission_config.dart';
 import '../game/components/tower_component.dart';
 import '../game/td_game.dart';
 import '../models/mission.dart';
+import '../utils/navigation_utils.dart';
 import '../widgets/ability_bar.dart';
 import '../widgets/resource_bar.dart';
 import '../widgets/tower_info_panel.dart';
@@ -285,7 +286,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         ),
         const SizedBox(height: 8),
         FilledButton(
-          onPressed: () => context.go('/campaign'),
+          onPressed: () => popOrGo(context, '/campaign'),
           child: const Text('Exit'),
         ),
       ],

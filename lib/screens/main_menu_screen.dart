@@ -29,12 +29,12 @@ class MainMenuScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: () => context.go('/factions'),
+                onPressed: () => context.push('/factions'),
                 child: const Text('Campaign'),
               ),
               const SizedBox(height: 12),
               OutlinedButton(
-                onPressed: () => context.go('/codex'),
+                onPressed: () => context.push('/codex'),
                 child: const Text('Tower Codex'),
               ),
             ],

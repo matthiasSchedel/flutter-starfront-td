@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../bloc/profile_bloc.dart';
 import '../config/mission_config.dart';
+import '../utils/navigation_utils.dart';
 import '../widgets/star_rating.dart';
 
 class CampaignMapScreen extends StatelessWidget {
@@ -19,11 +20,23 @@ class CampaignMapScreen extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
+            leading: IconButton(
+              onPressed: () => popOrGo(context, '/factions'),
+              icon: const Icon(Icons.arrow_back),
+            ),
             title: const Text('Campaign Map'),
             actions: [
               IconButton(
-                onPressed: () => context.go('/lab'),
+                onPressed: () => context.push('/lab'),
                 icon: const Icon(Icons.upgrade),
+              ),
+              IconButton(
+                onPressed: () => context.push('/codex'),
+                icon: const Icon(Icons.menu_book),
+              ),
+              IconButton(
+                onPressed: () => context.go('/'),
+                icon: const Icon(Icons.home),
               ),
             ],
           ),
@@ -50,7 +63,7 @@ class CampaignMapScreen extends StatelessWidget {
                   trailing: const Icon(Icons.play_arrow),
                   enabled: unlocked,
                   onTap: unlocked
-                      ? () => context.go(
+                      ? () => context.push(
                           '/briefing?mission=${mission.id}&difficulty=${profileState.selectedDifficulty.name}',
                         )
                       : null,

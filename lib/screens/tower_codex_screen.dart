@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../config/faction_config.dart';
 import '../models/faction.dart';
 import '../models/tower.dart';
+import '../utils/navigation_utils.dart';
 
 class TowerCodexScreen extends StatelessWidget {
   const TowerCodexScreen({super.key});
@@ -18,7 +20,19 @@ class TowerCodexScreen extends StatelessWidget {
         .toList(growable: false);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Tower Codex')),
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () => popOrGo(context, '/'),
+          icon: const Icon(Icons.arrow_back),
+        ),
+        title: const Text('Tower Codex'),
+        actions: [
+          IconButton(
+            onPressed: () => context.go('/'),
+            icon: const Icon(Icons.home),
+          ),
+        ],
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final useGrid = constraints.maxWidth >= 1000;

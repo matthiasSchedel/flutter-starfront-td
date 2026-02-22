@@ -31,6 +31,10 @@ void main() {
 
     await tester.tap(find.text('Exit'));
     await tester.pumpAndSettle();
+    expect(find.text('Deploy'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.arrow_back).first);
+    await tester.pumpAndSettle();
     expect(find.text('Campaign Map'), findsOneWidget);
   });
 }
