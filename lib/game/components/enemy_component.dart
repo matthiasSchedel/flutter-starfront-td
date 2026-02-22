@@ -5,20 +5,27 @@ import 'package:flutter/material.dart';
 
 import '../../models/enemy.dart';
 
+typedef EnemyDamageCallback = void Function(double amount, Vector2 position);
+
 class EnemyComponent extends CircleComponent {
   EnemyComponent({
     required this.definition,
     required this.path,
     required this.onReachEnd,
     required this.onDeath,
+    required this.enemyProvider,
     required double radius,
+    this.onDamage,
   }) : currentHp = definition.hp,
+       _shieldRemaining = definition.shield,
        super(radius: radius, paint: Paint()..color = const Color(0xFFD64545));
 
   final EnemyDefinition definition;
   final List<Vector2> path;
   final VoidCallback onReachEnd;
   final VoidCallback onDeath;
+  final List<EnemyComponent> Function() enemyProvider;
+  final EnemyDamageCallback? onDamage;
 
   int _targetPathIndex = 1;
   double currentHp;
@@ -30,9 +37,10 @@ class EnemyComponent extends CircleComponent {
   double _slowMultiplier = 1;
   double _slowRemaining = 0;
   double _stunRemaining = 0;
+  double _shieldRemaining;
+  double _healTick = 1;
 
   double get speed => definition.speed * _slowMultiplier;
-  double get armor => definition.armor;
 
   @override
   Future<void> onLoad() async {
@@ -43,15 +51,38 @@ class EnemyComponent extends CircleComponent {
     }
   }
 
-  void applyDamage(double damage) {
+  void applyDamage(double damage, {String damageType = 'physical'}) {
     if (!isAlive) {
       return;
     }
-    final mitigated = max(1, damage - armor);
-    currentHp -= mitigated;
+
+    var modified = damage;
+    if (_shieldRemaining > 0) {
+      final absorbed = min(_shieldRemaining, modified);
+      _shieldRemaining -= absorbed;
+      modified -= absorbed;
+      if (modified <= 0) {
+        return;
+      }
+    }
+
+    modified *= _resistanceFactor(damageType);
+    modified = max(1, modified - definition.armor);
+
+    currentHp -= modified;
+    onDamage?.call(modified, position.clone());
     if (currentHp <= 0) {
       _kill();
     }
+  }
+
+  double _resistanceFactor(String damageType) {
+    return switch (definition.resistanceType) {
+      ResistanceType.physical when damageType == 'physical' => 0.8,
+      ResistanceType.energy when damageType == 'energy' => 0.8,
+      ResistanceType.biological when damageType == 'biological' => 0.8,
+      _ => 1,
+    };
   }
 
   void applyDot({required double dps, required double duration}) {
@@ -66,6 +97,19 @@ class EnemyComponent extends CircleComponent {
 
   void applyStun(double duration) {
     _stunRemaining = max(_stunRemaining, duration);
+  }
+
+  void _healNearbyAllies(double amount) {
+    final allies = enemyProvider();
+    for (final ally in allies) {
+      if (!ally.isAlive || ally.isRemoved || ally == this) {
+        continue;
+      }
+      final inRange = ally.position.distanceTo(position) <= 80;
+      if (inRange) {
+        ally.currentHp = min(ally.definition.hp, ally.currentHp + amount);
+      }
+    }
   }
 
   void _kill() {
@@ -86,7 +130,15 @@ class EnemyComponent extends CircleComponent {
 
     if (_dotRemaining > 0) {
       _dotRemaining -= dt;
-      applyDamage(_dotDps * dt);
+      applyDamage(_dotDps * dt, damageType: 'biological');
+    }
+
+    if (definition.healingPerSecond > 0) {
+      _healTick -= dt;
+      if (_healTick <= 0) {
+        _healNearbyAllies(definition.healingPerSecond);
+        _healTick = 1;
+      }
     }
 
     if (_slowRemaining > 0) {

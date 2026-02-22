@@ -21,6 +21,7 @@ class ProjectileComponent extends CircleComponent {
     this.appliesDot = false,
     this.dotDps = 0,
     this.dotDuration = 0,
+    this.damageType = 'physical',
   }) : super(
          radius: 4,
          paint: Paint()..color = const Color(0xFFFACC15),
@@ -37,6 +38,7 @@ class ProjectileComponent extends CircleComponent {
   final bool appliesDot;
   final double dotDps;
   final double dotDuration;
+  final String damageType;
   final ProjectileBehavior behavior;
   final List<EnemyComponent> Function() enemyProvider;
 
@@ -78,7 +80,7 @@ class ProjectileComponent extends CircleComponent {
   }
 
   void _applyDirect(EnemyComponent enemy, double amount) {
-    enemy.applyDamage(amount);
+    enemy.applyDamage(amount, damageType: damageType);
     if (appliesDot) {
       enemy.applyDot(dps: dotDps, duration: dotDuration);
     }

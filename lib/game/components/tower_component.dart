@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 
+import '../../models/faction.dart';
 import '../../models/mission.dart';
 import '../../models/tower.dart';
 import '../../models/upgrade_node.dart';
@@ -217,6 +218,12 @@ class TowerComponent extends CircleComponent {
       finalDamage *= mechanic.contains('alpha') ? 2.2 : 1.3;
     }
 
+    final damageType = switch (definition.faction) {
+      Faction.terran => 'physical',
+      Faction.synthari => 'energy',
+      Faction.xenos => 'biological',
+    };
+
     return ProjectileComponent(
       target: target,
       damage: finalDamage,
@@ -230,6 +237,7 @@ class TowerComponent extends CircleComponent {
       appliesDot: dot,
       dotDps: dotDps,
       dotDuration: dotDuration,
+      damageType: damageType,
     );
   }
 

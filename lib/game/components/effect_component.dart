@@ -2,15 +2,24 @@ import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 
 class EffectComponent extends CircleComponent {
-  EffectComponent({required Vector2 center})
-    : super(
+  EffectComponent({Vector2? center, this.onFinished})
+    : _lifetime = 0.2,
+      super(
         radius: 4,
-        position: center,
+        position: center?.clone() ?? Vector2.zero(),
         anchor: Anchor.center,
         paint: Paint()..color = const Color(0xFFFFFFFF),
       );
 
-  double _lifetime = 0.2;
+  void Function(EffectComponent effect)? onFinished;
+  double _lifetime;
+
+  void activate(Vector2 center, {Color color = const Color(0xFFFFFFFF)}) {
+    position = center.clone();
+    radius = 4;
+    _lifetime = 0.2;
+    paint.color = color;
+  }
 
   @override
   void update(double dt) {
@@ -20,6 +29,7 @@ class EffectComponent extends CircleComponent {
     paint.color = paint.color.withValues(alpha: (_lifetime / 0.2).clamp(0, 1));
     if (_lifetime <= 0) {
       removeFromParent();
+      onFinished?.call(this);
     }
   }
 }
