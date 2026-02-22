@@ -39,7 +39,13 @@ class StarfrontTdApp extends StatelessWidget {
       GoRoute(path: '/game', builder: (context, state) => const GameScreen()),
       GoRoute(
         path: '/victory',
-        builder: (context, state) => const VictoryScreen(),
+        builder: (context, state) {
+          final stars =
+              int.tryParse(state.uri.queryParameters['stars'] ?? '') ?? 1;
+          final tech =
+              int.tryParse(state.uri.queryParameters['tech'] ?? '') ?? 0;
+          return VictoryScreen(stars: stars, techPoints: tech);
+        },
       ),
       GoRoute(
         path: '/defeat',

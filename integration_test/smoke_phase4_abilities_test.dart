@@ -7,7 +7,9 @@ void main() {
     expect(system.canUse('orbital_strike'), isTrue);
     expect(system.trigger('orbital_strike', 45), isTrue);
     expect(system.canUse('orbital_strike'), isFalse);
-    system.update(45);
+    system.update(22.5);
+    expect(system.canUse('orbital_strike'), isFalse);
+    system.update(22.5);
     expect(system.canUse('orbital_strike'), isTrue);
   });
 }

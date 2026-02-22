@@ -5,12 +5,14 @@ import 'package:go_router/go_router.dart';
 
 import '../bloc/game_hud_bloc.dart';
 import '../bloc/mission_flow_bloc.dart';
+import '../bloc/profile_bloc.dart';
 import '../game/components/tower_component.dart';
 import '../game/td_game.dart';
 import '../widgets/ability_bar.dart';
 import '../widgets/resource_bar.dart';
 import '../widgets/tower_info_panel.dart';
 import '../widgets/tower_selector.dart';
+import '../widgets/wave_indicator.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -32,6 +34,9 @@ class _GameScreenState extends State<GameScreen> {
         context.read<GameHudBloc>().add(
           GameHudEvent.updated(gold: gold, lives: lives, wave: wave),
         );
+        if (mounted) {
+          setState(() {});
+        }
       }
       ..onTowerSelected = (tower) {
         setState(() => _selectedTower = tower);
@@ -40,7 +45,16 @@ class _GameScreenState extends State<GameScreen> {
         context.read<MissionFlowBloc>().add(
           MissionFlowEvent.completed(victory),
         );
-        context.go(victory ? '/victory' : '/defeat');
+        if (victory) {
+          context.read<ProfileBloc>().add(
+            ProfileEvent.addTechPoints(_game.latestTechPoints),
+          );
+          context.go(
+            '/victory?stars=${_game.latestStars}&tech=${_game.latestTechPoints}',
+          );
+        } else {
+          context.go('/defeat');
+        }
       };
   }
 
@@ -70,7 +84,13 @@ class _GameScreenState extends State<GameScreen> {
             alignment: Alignment.topRight,
             child: Padding(
               padding: const EdgeInsets.only(top: 72, right: 12),
-              child: AbilityBar(onAbilityTapped: (_) {}),
+              child: AbilityBar(
+                cooldownFor: _game.abilityCooldown,
+                onAbilityTapped: (id) {
+                  _game.activateAbility(id);
+                  setState(() {});
+                },
+              ),
             ),
           ),
           Align(
@@ -122,9 +142,24 @@ class _GameScreenState extends State<GameScreen> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  FilledButton(
-                    onPressed: () => context.go('/campaign'),
-                    child: const Text('Exit'),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      WaveIndicator(
+                        wave: _game.currentWaveNumberSafe,
+                        onSendNextWave: _game.canSendWaveEarly
+                            ? () {
+                                _game.sendNextWaveEarly();
+                                setState(() {});
+                              }
+                            : null,
+                      ),
+                      const SizedBox(height: 8),
+                      FilledButton(
+                        onPressed: () => context.go('/campaign'),
+                        child: const Text('Exit'),
+                      ),
+                    ],
                   ),
                 ],
               ),

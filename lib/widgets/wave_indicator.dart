@@ -11,7 +11,7 @@ class WaveIndicator extends StatelessWidget {
     return FilledButton.icon(
       onPressed: onSendNextWave,
       icon: const Icon(Icons.send),
-      label: Text('Wave $wave'),
+      label: Text(onSendNextWave == null ? 'Wave $wave' : 'Send Wave $wave'),
     );
   }
 }

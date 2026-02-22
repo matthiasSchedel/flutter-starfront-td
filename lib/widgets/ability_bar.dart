@@ -1,27 +1,37 @@
 import 'package:flutter/material.dart';
 
 class AbilityBar extends StatelessWidget {
-  const AbilityBar({super.key, required this.onAbilityTapped});
+  const AbilityBar({
+    super.key,
+    required this.onAbilityTapped,
+    required this.cooldownFor,
+  });
 
   final void Function(String abilityId) onAbilityTapped;
+  final double Function(String abilityId) cooldownFor;
 
   @override
   Widget build(BuildContext context) {
     const abilities = [
-      'orbital_strike',
-      'slow_field',
-      'repair_drone',
-      'emp_burst',
+      ('orbital_strike', 'Orbital'),
+      ('slow_field', 'Slow'),
+      ('repair_drone', 'Repair'),
+      ('emp_burst', 'EMP'),
     ];
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (final ability in abilities)
+        for (final (id, label) in abilities)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: IconButton.filled(
-              onPressed: () => onAbilityTapped(ability),
-              icon: const Icon(Icons.bolt),
+            child: FilledButton(
+              onPressed: cooldownFor(id) > 0 ? null : () => onAbilityTapped(id),
+              child: Text(
+                cooldownFor(id) > 0
+                    ? '$label ${cooldownFor(id).toStringAsFixed(0)}s'
+                    : label,
+              ),
             ),
           ),
       ],

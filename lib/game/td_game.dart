@@ -26,6 +26,25 @@ import 'systems/pathfinding_system.dart';
 import 'systems/targeting_system.dart';
 import 'systems/wave_system.dart';
 
+class _DelayedOrbitalStrike {
+  _DelayedOrbitalStrike({required this.position, required this.delay});
+
+  final Vector2 position;
+  double delay;
+}
+
+class _SlowField {
+  _SlowField({
+    required this.position,
+    required this.radius,
+    required this.remaining,
+  });
+
+  final Vector2 position;
+  final double radius;
+  double remaining;
+}
+
 class TdGame extends FlameGame with TapCallbacks {
   TdGame({Mission? mission})
     : mission = mission ?? MissionConfig.phaseOneMission;
@@ -48,6 +67,12 @@ class TdGame extends FlameGame with TapCallbacks {
   int lives = 20;
   int waveNumber = 1;
   final Set<int> _bossWavesSpawned = <int>{};
+  bool _missionEnded = false;
+  String? _pendingAbilityId;
+  final List<_DelayedOrbitalStrike> _orbitalStrikes = <_DelayedOrbitalStrike>[];
+  final List<_SlowField> _slowFields = <_SlowField>[];
+  int latestStars = 0;
+  int latestTechPoints = 0;
 
   String? _selectedTowerId;
   TowerComponent? _selectedTower;
@@ -145,6 +170,50 @@ class TdGame extends FlameGame with TapCallbacks {
     return upgraded;
   }
 
+  bool get canSendWaveEarly => isLoaded && waveSystem.canSendEarly;
+
+  double get nextWaveCountdown => isLoaded ? waveSystem.nextWaveCountdown : 0;
+
+  int get currentWaveNumberSafe => isLoaded ? waveSystem.currentWaveNumber : 1;
+
+  int sendNextWaveEarly() {
+    if (!isLoaded) {
+      return 0;
+    }
+    final remaining = waveSystem.sendNextWaveEarly();
+    if (remaining <= 0) {
+      return 0;
+    }
+    final bonus = economySystem.earlySendBonus(
+      remainingTime: remaining,
+      waveNumber: waveSystem.currentWaveNumber,
+    );
+    _emitHud();
+    return bonus;
+  }
+
+  bool activateAbility(String abilityId) {
+    if (!isLoaded) {
+      return false;
+    }
+    if (!abilitySystem.canUse(abilityId)) {
+      return false;
+    }
+
+    if (abilityId == 'emp_burst') {
+      if (!abilitySystem.trigger('emp_burst', 90)) {
+        return false;
+      }
+      for (final enemy in enemyManager.enemies) {
+        enemy.applyStun(2);
+      }
+      return true;
+    }
+
+    _pendingAbilityId = abilityId;
+    return true;
+  }
+
   int? sellSelectedTower() {
     final selected = _selectedTower;
     if (selected == null) {
@@ -157,6 +226,13 @@ class TdGame extends FlameGame with TapCallbacks {
       _emitHud();
     }
     return refund;
+  }
+
+  double abilityCooldown(String abilityId) {
+    if (!isLoaded) {
+      return 0;
+    }
+    return abilitySystem.cooldownRemaining(abilityId);
   }
 
   void _spawnEnemy(WaveGroup group, int waveNumber) {
@@ -249,8 +325,8 @@ class TdGame extends FlameGame with TapCallbacks {
       onReachEnd: () {
         lives -= 1;
         _emitHud();
-        if (lives <= 0) {
-          onMissionComplete?.call(false);
+        if (lives <= 0 && !_missionEnded) {
+          _finishMission(victory: false);
         }
       },
       onDeath: () {
@@ -309,6 +385,8 @@ class TdGame extends FlameGame with TapCallbacks {
   void update(double dt) {
     super.update(dt);
     waveSystem.update(dt);
+    _updateOrbitalStrikes(dt);
+    _updateSlowFields(dt);
     enemyManager.cleanup();
     towerManager.tickTowers(
       enemies: enemyManager.enemies,
@@ -316,8 +394,10 @@ class TdGame extends FlameGame with TapCallbacks {
     );
     abilitySystem.update(dt);
 
-    if (waveSystem.finished && !enemyManager.hasAliveEnemies) {
-      onMissionComplete?.call(true);
+    if (waveSystem.finished &&
+        !enemyManager.hasAliveEnemies &&
+        !_missionEnded) {
+      _finishMission(victory: true);
     }
   }
 
@@ -336,7 +416,18 @@ class TdGame extends FlameGame with TapCallbacks {
       offset: gridComponent.gridOffset,
     );
 
-    if (gridCoord == null || !gridComponent.isBuildable(gridCoord)) {
+    if (gridCoord == null) {
+      return;
+    }
+
+    if (_pendingAbilityId != null &&
+        _resolvePendingAbility(gridCoord, event.canvasPosition)) {
+      _pendingAbilityId = null;
+      _emitHud();
+      return;
+    }
+
+    if (!gridComponent.isBuildable(gridCoord)) {
       return;
     }
 
@@ -376,5 +467,104 @@ class TdGame extends FlameGame with TapCallbacks {
 
   void _emitHud() {
     onHudChanged?.call(economySystem.gold, lives, waveSystem.currentWaveNumber);
+  }
+
+  bool _resolvePendingAbility(GridCoord gridCoord, Vector2 canvasPosition) {
+    final abilityId = _pendingAbilityId;
+    if (abilityId == null) {
+      return false;
+    }
+
+    switch (abilityId) {
+      case 'orbital_strike':
+        if (!abilitySystem.trigger('orbital_strike', 45)) {
+          return false;
+        }
+        _orbitalStrikes.add(
+          _DelayedOrbitalStrike(position: canvasPosition.clone(), delay: 1),
+        );
+        return true;
+      case 'slow_field':
+        if (!abilitySystem.trigger('slow_field', 30)) {
+          return false;
+        }
+        _slowFields.add(
+          _SlowField(
+            position: canvasPosition.clone(),
+            radius: 90,
+            remaining: 5,
+          ),
+        );
+        return true;
+      case 'repair_drone':
+        final tower = towerManager.towerAt(gridCoord);
+        if (tower == null) {
+          return false;
+        }
+        if (!abilitySystem.trigger('repair_drone', 60)) {
+          return false;
+        }
+        final refund = towerManager.sellTower(tower) ?? 0;
+        economySystem.addGold(tower.totalInvestedGold - refund);
+        _selectedTower = null;
+        onTowerSelected?.call(null);
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  void _updateOrbitalStrikes(double dt) {
+    final strikes = List<_DelayedOrbitalStrike>.from(_orbitalStrikes);
+    for (final strike in strikes) {
+      strike.delay -= dt;
+      if (strike.delay > 0) {
+        continue;
+      }
+      for (final enemy in enemyManager.enemies) {
+        if (!enemy.isAlive || enemy.isRemoved) {
+          continue;
+        }
+        if (enemy.position.distanceTo(strike.position) <= 100) {
+          enemy.applyDamage(180, damageType: 'physical');
+        }
+      }
+      _spawnEffect(strike.position, EnemyType.boss);
+      _orbitalStrikes.remove(strike);
+    }
+  }
+
+  void _updateSlowFields(double dt) {
+    final active = List<_SlowField>.from(_slowFields);
+    for (final field in active) {
+      field.remaining -= dt;
+      if (field.remaining <= 0) {
+        _slowFields.remove(field);
+        continue;
+      }
+      for (final enemy in enemyManager.enemies) {
+        if (!enemy.isAlive || enemy.isRemoved) {
+          continue;
+        }
+        if (enemy.position.distanceTo(field.position) <= field.radius) {
+          enemy.applySlow(multiplier: 0.5, duration: 0.2);
+        }
+      }
+    }
+  }
+
+  void _finishMission({required bool victory}) {
+    _missionEnded = true;
+    if (victory) {
+      final livesLost = mission.startingLives - lives;
+      final stars = livesLost == 0 ? 3 : (livesLost <= 10 ? 2 : 1);
+      final difficulty = mission.difficulties[Difficulty.normal]!;
+      latestStars = stars;
+      latestTechPoints = (stars * 10 * difficulty.techPointMultiplier).round();
+    } else {
+      latestStars = 0;
+      latestTechPoints = 0;
+    }
+    onMissionComplete?.call(victory);
   }
 }
