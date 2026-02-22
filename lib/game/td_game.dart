@@ -46,10 +46,12 @@ class _SlowField {
 }
 
 class TdGame extends FlameGame with TapCallbacks {
-  TdGame({Mission? mission})
-    : mission = mission ?? MissionConfig.phaseOneMission;
+  TdGame({Mission? mission, Difficulty? difficulty})
+    : mission = mission ?? MissionConfig.phaseOneMission,
+      difficulty = difficulty ?? Difficulty.normal;
 
   final Mission mission;
+  final Difficulty difficulty;
 
   late final SpriteRegistry spriteRegistry;
   late final GridComponent gridComponent;
@@ -251,13 +253,16 @@ class TdGame extends FlameGame with TapCallbacks {
   }
 
   EnemyDefinition _enemyDefinitionFor(EnemyType type, int waveNumber) {
-    final hpScale = 1 + ((waveNumber - 1) * 0.15);
+    final difficultyModifier = mission.difficulties[difficulty]!;
+    final hpScale =
+        (1 + ((waveNumber - 1) * 0.15)) * difficultyModifier.enemyHpMultiplier;
+    final speedScale = difficultyModifier.enemySpeedMultiplier;
     return switch (type) {
       EnemyType.grunt => EnemyDefinition(
         id: 'grunt',
         type: EnemyType.grunt,
         hp: 50 * hpScale,
-        speed: 1.8,
+        speed: 1.8 * speedScale,
         armor: 0,
         resistanceType: ResistanceType.physical,
         goldReward: 5,
@@ -266,7 +271,7 @@ class TdGame extends FlameGame with TapCallbacks {
         id: 'runner',
         type: EnemyType.runner,
         hp: 30 * hpScale,
-        speed: 2.7,
+        speed: 2.7 * speedScale,
         armor: 0,
         resistanceType: ResistanceType.physical,
         goldReward: 6,
@@ -275,7 +280,7 @@ class TdGame extends FlameGame with TapCallbacks {
         id: 'tank',
         type: EnemyType.tank,
         hp: 160 * hpScale,
-        speed: 1.2,
+        speed: 1.2 * speedScale,
         armor: 3,
         resistanceType: ResistanceType.physical,
         goldReward: 12,
@@ -284,7 +289,7 @@ class TdGame extends FlameGame with TapCallbacks {
         id: 'shielded',
         type: EnemyType.shielded,
         hp: 90 * hpScale,
-        speed: 1.8,
+        speed: 1.8 * speedScale,
         armor: 1,
         resistanceType: ResistanceType.energy,
         goldReward: 9,
@@ -294,7 +299,7 @@ class TdGame extends FlameGame with TapCallbacks {
         id: 'healer',
         type: EnemyType.healer,
         hp: 70 * hpScale,
-        speed: 1.5,
+        speed: 1.5 * speedScale,
         armor: 0,
         resistanceType: ResistanceType.biological,
         goldReward: 10,
@@ -304,7 +309,7 @@ class TdGame extends FlameGame with TapCallbacks {
         id: 'boss',
         type: EnemyType.boss,
         hp: 1000 * hpScale,
-        speed: 0.8,
+        speed: 0.8 * speedScale,
         armor: 4,
         resistanceType: ResistanceType.physical,
         goldReward: 40,
@@ -558,9 +563,9 @@ class TdGame extends FlameGame with TapCallbacks {
     if (victory) {
       final livesLost = mission.startingLives - lives;
       final stars = livesLost == 0 ? 3 : (livesLost <= 10 ? 2 : 1);
-      final difficulty = mission.difficulties[Difficulty.normal]!;
+      final difficultyModifier = mission.difficulties[difficulty]!;
       latestStars = stars;
-      latestTechPoints = (stars * 10 * difficulty.techPointMultiplier).round();
+      latestTechPoints = (stars * 10 * difficultyModifier.techPointMultiplier).round();
     } else {
       latestStars = 0;
       latestTechPoints = 0;

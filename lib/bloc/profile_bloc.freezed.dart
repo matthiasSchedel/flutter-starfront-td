@@ -55,12 +55,16 @@ extension ProfileEventPatterns on ProfileEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _SelectFaction value)?  selectFaction,TResult Function( _AddTechPoints value)?  addTechPoints,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Hydrate value)?  hydrate,TResult Function( _SelectFaction value)?  selectFaction,TResult Function( _SetDifficulty value)?  setDifficulty,TResult Function( _AddTechPoints value)?  addTechPoints,TResult Function( _CompleteMission value)?  completeMission,TResult Function( _PurchaseLabUpgrade value)?  purchaseLabUpgrade,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _SelectFaction() when selectFaction != null:
-return selectFaction(_that);case _AddTechPoints() when addTechPoints != null:
-return addTechPoints(_that);case _:
+case _Hydrate() when hydrate != null:
+return hydrate(_that);case _SelectFaction() when selectFaction != null:
+return selectFaction(_that);case _SetDifficulty() when setDifficulty != null:
+return setDifficulty(_that);case _AddTechPoints() when addTechPoints != null:
+return addTechPoints(_that);case _CompleteMission() when completeMission != null:
+return completeMission(_that);case _PurchaseLabUpgrade() when purchaseLabUpgrade != null:
+return purchaseLabUpgrade(_that);case _:
   return orElse();
 
 }
@@ -78,12 +82,16 @@ return addTechPoints(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _SelectFaction value)  selectFaction,required TResult Function( _AddTechPoints value)  addTechPoints,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Hydrate value)  hydrate,required TResult Function( _SelectFaction value)  selectFaction,required TResult Function( _SetDifficulty value)  setDifficulty,required TResult Function( _AddTechPoints value)  addTechPoints,required TResult Function( _CompleteMission value)  completeMission,required TResult Function( _PurchaseLabUpgrade value)  purchaseLabUpgrade,}){
 final _that = this;
 switch (_that) {
-case _SelectFaction():
-return selectFaction(_that);case _AddTechPoints():
-return addTechPoints(_that);}
+case _Hydrate():
+return hydrate(_that);case _SelectFaction():
+return selectFaction(_that);case _SetDifficulty():
+return setDifficulty(_that);case _AddTechPoints():
+return addTechPoints(_that);case _CompleteMission():
+return completeMission(_that);case _PurchaseLabUpgrade():
+return purchaseLabUpgrade(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -97,12 +105,16 @@ return addTechPoints(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _SelectFaction value)?  selectFaction,TResult? Function( _AddTechPoints value)?  addTechPoints,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Hydrate value)?  hydrate,TResult? Function( _SelectFaction value)?  selectFaction,TResult? Function( _SetDifficulty value)?  setDifficulty,TResult? Function( _AddTechPoints value)?  addTechPoints,TResult? Function( _CompleteMission value)?  completeMission,TResult? Function( _PurchaseLabUpgrade value)?  purchaseLabUpgrade,}){
 final _that = this;
 switch (_that) {
-case _SelectFaction() when selectFaction != null:
-return selectFaction(_that);case _AddTechPoints() when addTechPoints != null:
-return addTechPoints(_that);case _:
+case _Hydrate() when hydrate != null:
+return hydrate(_that);case _SelectFaction() when selectFaction != null:
+return selectFaction(_that);case _SetDifficulty() when setDifficulty != null:
+return setDifficulty(_that);case _AddTechPoints() when addTechPoints != null:
+return addTechPoints(_that);case _CompleteMission() when completeMission != null:
+return completeMission(_that);case _PurchaseLabUpgrade() when purchaseLabUpgrade != null:
+return purchaseLabUpgrade(_that);case _:
   return null;
 
 }
@@ -119,11 +131,15 @@ return addTechPoints(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Faction faction)?  selectFaction,TResult Function( int amount)?  addTechPoints,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  hydrate,TResult Function( Faction faction)?  selectFaction,TResult Function( Difficulty difficulty)?  setDifficulty,TResult Function( int amount)?  addTechPoints,TResult Function( String missionId,  int stars,  Difficulty difficulty,  int techPointsEarned)?  completeMission,TResult Function( String upgradeId,  int cost,  int nextTier)?  purchaseLabUpgrade,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _SelectFaction() when selectFaction != null:
-return selectFaction(_that.faction);case _AddTechPoints() when addTechPoints != null:
-return addTechPoints(_that.amount);case _:
+case _Hydrate() when hydrate != null:
+return hydrate();case _SelectFaction() when selectFaction != null:
+return selectFaction(_that.faction);case _SetDifficulty() when setDifficulty != null:
+return setDifficulty(_that.difficulty);case _AddTechPoints() when addTechPoints != null:
+return addTechPoints(_that.amount);case _CompleteMission() when completeMission != null:
+return completeMission(_that.missionId,_that.stars,_that.difficulty,_that.techPointsEarned);case _PurchaseLabUpgrade() when purchaseLabUpgrade != null:
+return purchaseLabUpgrade(_that.upgradeId,_that.cost,_that.nextTier);case _:
   return orElse();
 
 }
@@ -141,11 +157,15 @@ return addTechPoints(_that.amount);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Faction faction)  selectFaction,required TResult Function( int amount)  addTechPoints,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  hydrate,required TResult Function( Faction faction)  selectFaction,required TResult Function( Difficulty difficulty)  setDifficulty,required TResult Function( int amount)  addTechPoints,required TResult Function( String missionId,  int stars,  Difficulty difficulty,  int techPointsEarned)  completeMission,required TResult Function( String upgradeId,  int cost,  int nextTier)  purchaseLabUpgrade,}) {final _that = this;
 switch (_that) {
-case _SelectFaction():
-return selectFaction(_that.faction);case _AddTechPoints():
-return addTechPoints(_that.amount);}
+case _Hydrate():
+return hydrate();case _SelectFaction():
+return selectFaction(_that.faction);case _SetDifficulty():
+return setDifficulty(_that.difficulty);case _AddTechPoints():
+return addTechPoints(_that.amount);case _CompleteMission():
+return completeMission(_that.missionId,_that.stars,_that.difficulty,_that.techPointsEarned);case _PurchaseLabUpgrade():
+return purchaseLabUpgrade(_that.upgradeId,_that.cost,_that.nextTier);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -159,17 +179,53 @@ return addTechPoints(_that.amount);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Faction faction)?  selectFaction,TResult? Function( int amount)?  addTechPoints,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  hydrate,TResult? Function( Faction faction)?  selectFaction,TResult? Function( Difficulty difficulty)?  setDifficulty,TResult? Function( int amount)?  addTechPoints,TResult? Function( String missionId,  int stars,  Difficulty difficulty,  int techPointsEarned)?  completeMission,TResult? Function( String upgradeId,  int cost,  int nextTier)?  purchaseLabUpgrade,}) {final _that = this;
 switch (_that) {
-case _SelectFaction() when selectFaction != null:
-return selectFaction(_that.faction);case _AddTechPoints() when addTechPoints != null:
-return addTechPoints(_that.amount);case _:
+case _Hydrate() when hydrate != null:
+return hydrate();case _SelectFaction() when selectFaction != null:
+return selectFaction(_that.faction);case _SetDifficulty() when setDifficulty != null:
+return setDifficulty(_that.difficulty);case _AddTechPoints() when addTechPoints != null:
+return addTechPoints(_that.amount);case _CompleteMission() when completeMission != null:
+return completeMission(_that.missionId,_that.stars,_that.difficulty,_that.techPointsEarned);case _PurchaseLabUpgrade() when purchaseLabUpgrade != null:
+return purchaseLabUpgrade(_that.upgradeId,_that.cost,_that.nextTier);case _:
   return null;
 
 }
 }
 
 }
+
+/// @nodoc
+
+
+class _Hydrate implements ProfileEvent {
+  const _Hydrate();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Hydrate);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'ProfileEvent.hydrate()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 
@@ -231,6 +287,72 @@ class __$SelectFactionCopyWithImpl<$Res>
   return _then(_SelectFaction(
 null == faction ? _self.faction : faction // ignore: cast_nullable_to_non_nullable
 as Faction,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SetDifficulty implements ProfileEvent {
+  const _SetDifficulty(this.difficulty);
+  
+
+ final  Difficulty difficulty;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SetDifficultyCopyWith<_SetDifficulty> get copyWith => __$SetDifficultyCopyWithImpl<_SetDifficulty>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SetDifficulty&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,difficulty);
+
+@override
+String toString() {
+  return 'ProfileEvent.setDifficulty(difficulty: $difficulty)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SetDifficultyCopyWith<$Res> implements $ProfileEventCopyWith<$Res> {
+  factory _$SetDifficultyCopyWith(_SetDifficulty value, $Res Function(_SetDifficulty) _then) = __$SetDifficultyCopyWithImpl;
+@useResult
+$Res call({
+ Difficulty difficulty
+});
+
+
+
+
+}
+/// @nodoc
+class __$SetDifficultyCopyWithImpl<$Res>
+    implements _$SetDifficultyCopyWith<$Res> {
+  __$SetDifficultyCopyWithImpl(this._self, this._then);
+
+  final _SetDifficulty _self;
+  final $Res Function(_SetDifficulty) _then;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? difficulty = null,}) {
+  return _then(_SetDifficulty(
+null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as Difficulty,
   ));
 }
 
@@ -304,9 +426,151 @@ as int,
 }
 
 /// @nodoc
+
+
+class _CompleteMission implements ProfileEvent {
+  const _CompleteMission({required this.missionId, required this.stars, required this.difficulty, required this.techPointsEarned});
+  
+
+ final  String missionId;
+ final  int stars;
+ final  Difficulty difficulty;
+ final  int techPointsEarned;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CompleteMissionCopyWith<_CompleteMission> get copyWith => __$CompleteMissionCopyWithImpl<_CompleteMission>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CompleteMission&&(identical(other.missionId, missionId) || other.missionId == missionId)&&(identical(other.stars, stars) || other.stars == stars)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.techPointsEarned, techPointsEarned) || other.techPointsEarned == techPointsEarned));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,missionId,stars,difficulty,techPointsEarned);
+
+@override
+String toString() {
+  return 'ProfileEvent.completeMission(missionId: $missionId, stars: $stars, difficulty: $difficulty, techPointsEarned: $techPointsEarned)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CompleteMissionCopyWith<$Res> implements $ProfileEventCopyWith<$Res> {
+  factory _$CompleteMissionCopyWith(_CompleteMission value, $Res Function(_CompleteMission) _then) = __$CompleteMissionCopyWithImpl;
+@useResult
+$Res call({
+ String missionId, int stars, Difficulty difficulty, int techPointsEarned
+});
+
+
+
+
+}
+/// @nodoc
+class __$CompleteMissionCopyWithImpl<$Res>
+    implements _$CompleteMissionCopyWith<$Res> {
+  __$CompleteMissionCopyWithImpl(this._self, this._then);
+
+  final _CompleteMission _self;
+  final $Res Function(_CompleteMission) _then;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? missionId = null,Object? stars = null,Object? difficulty = null,Object? techPointsEarned = null,}) {
+  return _then(_CompleteMission(
+missionId: null == missionId ? _self.missionId : missionId // ignore: cast_nullable_to_non_nullable
+as String,stars: null == stars ? _self.stars : stars // ignore: cast_nullable_to_non_nullable
+as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as Difficulty,techPointsEarned: null == techPointsEarned ? _self.techPointsEarned : techPointsEarned // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _PurchaseLabUpgrade implements ProfileEvent {
+  const _PurchaseLabUpgrade({required this.upgradeId, required this.cost, required this.nextTier});
+  
+
+ final  String upgradeId;
+ final  int cost;
+ final  int nextTier;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PurchaseLabUpgradeCopyWith<_PurchaseLabUpgrade> get copyWith => __$PurchaseLabUpgradeCopyWithImpl<_PurchaseLabUpgrade>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PurchaseLabUpgrade&&(identical(other.upgradeId, upgradeId) || other.upgradeId == upgradeId)&&(identical(other.cost, cost) || other.cost == cost)&&(identical(other.nextTier, nextTier) || other.nextTier == nextTier));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,upgradeId,cost,nextTier);
+
+@override
+String toString() {
+  return 'ProfileEvent.purchaseLabUpgrade(upgradeId: $upgradeId, cost: $cost, nextTier: $nextTier)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PurchaseLabUpgradeCopyWith<$Res> implements $ProfileEventCopyWith<$Res> {
+  factory _$PurchaseLabUpgradeCopyWith(_PurchaseLabUpgrade value, $Res Function(_PurchaseLabUpgrade) _then) = __$PurchaseLabUpgradeCopyWithImpl;
+@useResult
+$Res call({
+ String upgradeId, int cost, int nextTier
+});
+
+
+
+
+}
+/// @nodoc
+class __$PurchaseLabUpgradeCopyWithImpl<$Res>
+    implements _$PurchaseLabUpgradeCopyWith<$Res> {
+  __$PurchaseLabUpgradeCopyWithImpl(this._self, this._then);
+
+  final _PurchaseLabUpgrade _self;
+  final $Res Function(_PurchaseLabUpgrade) _then;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? upgradeId = null,Object? cost = null,Object? nextTier = null,}) {
+  return _then(_PurchaseLabUpgrade(
+upgradeId: null == upgradeId ? _self.upgradeId : upgradeId // ignore: cast_nullable_to_non_nullable
+as String,cost: null == cost ? _self.cost : cost // ignore: cast_nullable_to_non_nullable
+as int,nextTier: null == nextTier ? _self.nextTier : nextTier // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$ProfileState {
 
- Faction get selectedFaction; int get techPoints;
+ Faction get selectedFaction; Difficulty get selectedDifficulty; int get techPoints; bool get hydrated; Map<String, MissionProgress> get missionProgress; Map<String, int> get labUpgrades;
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -317,16 +581,16 @@ $ProfileStateCopyWith<ProfileState> get copyWith => _$ProfileStateCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileState&&(identical(other.selectedFaction, selectedFaction) || other.selectedFaction == selectedFaction)&&(identical(other.techPoints, techPoints) || other.techPoints == techPoints));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileState&&(identical(other.selectedFaction, selectedFaction) || other.selectedFaction == selectedFaction)&&(identical(other.selectedDifficulty, selectedDifficulty) || other.selectedDifficulty == selectedDifficulty)&&(identical(other.techPoints, techPoints) || other.techPoints == techPoints)&&(identical(other.hydrated, hydrated) || other.hydrated == hydrated)&&const DeepCollectionEquality().equals(other.missionProgress, missionProgress)&&const DeepCollectionEquality().equals(other.labUpgrades, labUpgrades));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,selectedFaction,techPoints);
+int get hashCode => Object.hash(runtimeType,selectedFaction,selectedDifficulty,techPoints,hydrated,const DeepCollectionEquality().hash(missionProgress),const DeepCollectionEquality().hash(labUpgrades));
 
 @override
 String toString() {
-  return 'ProfileState(selectedFaction: $selectedFaction, techPoints: $techPoints)';
+  return 'ProfileState(selectedFaction: $selectedFaction, selectedDifficulty: $selectedDifficulty, techPoints: $techPoints, hydrated: $hydrated, missionProgress: $missionProgress, labUpgrades: $labUpgrades)';
 }
 
 
@@ -337,7 +601,7 @@ abstract mixin class $ProfileStateCopyWith<$Res>  {
   factory $ProfileStateCopyWith(ProfileState value, $Res Function(ProfileState) _then) = _$ProfileStateCopyWithImpl;
 @useResult
 $Res call({
- Faction selectedFaction, int techPoints
+ Faction selectedFaction, Difficulty selectedDifficulty, int techPoints, bool hydrated, Map<String, MissionProgress> missionProgress, Map<String, int> labUpgrades
 });
 
 
@@ -354,11 +618,15 @@ class _$ProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? selectedFaction = null,Object? techPoints = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? selectedFaction = null,Object? selectedDifficulty = null,Object? techPoints = null,Object? hydrated = null,Object? missionProgress = null,Object? labUpgrades = null,}) {
   return _then(_self.copyWith(
 selectedFaction: null == selectedFaction ? _self.selectedFaction : selectedFaction // ignore: cast_nullable_to_non_nullable
-as Faction,techPoints: null == techPoints ? _self.techPoints : techPoints // ignore: cast_nullable_to_non_nullable
-as int,
+as Faction,selectedDifficulty: null == selectedDifficulty ? _self.selectedDifficulty : selectedDifficulty // ignore: cast_nullable_to_non_nullable
+as Difficulty,techPoints: null == techPoints ? _self.techPoints : techPoints // ignore: cast_nullable_to_non_nullable
+as int,hydrated: null == hydrated ? _self.hydrated : hydrated // ignore: cast_nullable_to_non_nullable
+as bool,missionProgress: null == missionProgress ? _self.missionProgress : missionProgress // ignore: cast_nullable_to_non_nullable
+as Map<String, MissionProgress>,labUpgrades: null == labUpgrades ? _self.labUpgrades : labUpgrades // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,
   ));
 }
 
@@ -443,10 +711,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Faction selectedFaction,  int techPoints)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Faction selectedFaction,  Difficulty selectedDifficulty,  int techPoints,  bool hydrated,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
-return $default(_that.selectedFaction,_that.techPoints);case _:
+return $default(_that.selectedFaction,_that.selectedDifficulty,_that.techPoints,_that.hydrated,_that.missionProgress,_that.labUpgrades);case _:
   return orElse();
 
 }
@@ -464,10 +732,10 @@ return $default(_that.selectedFaction,_that.techPoints);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Faction selectedFaction,  int techPoints)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Faction selectedFaction,  Difficulty selectedDifficulty,  int techPoints,  bool hydrated,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState():
-return $default(_that.selectedFaction,_that.techPoints);case _:
+return $default(_that.selectedFaction,_that.selectedDifficulty,_that.techPoints,_that.hydrated,_that.missionProgress,_that.labUpgrades);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -484,10 +752,10 @@ return $default(_that.selectedFaction,_that.techPoints);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Faction selectedFaction,  int techPoints)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Faction selectedFaction,  Difficulty selectedDifficulty,  int techPoints,  bool hydrated,  Map<String, MissionProgress> missionProgress,  Map<String, int> labUpgrades)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
-return $default(_that.selectedFaction,_that.techPoints);case _:
+return $default(_that.selectedFaction,_that.selectedDifficulty,_that.techPoints,_that.hydrated,_that.missionProgress,_that.labUpgrades);case _:
   return null;
 
 }
@@ -499,11 +767,27 @@ return $default(_that.selectedFaction,_that.techPoints);case _:
 
 
 class _ProfileState implements ProfileState {
-  const _ProfileState({required this.selectedFaction, required this.techPoints});
+  const _ProfileState({required this.selectedFaction, required this.selectedDifficulty, required this.techPoints, required this.hydrated, final  Map<String, MissionProgress> missionProgress = const <String, MissionProgress>{}, final  Map<String, int> labUpgrades = const <String, int>{}}): _missionProgress = missionProgress,_labUpgrades = labUpgrades;
   
 
 @override final  Faction selectedFaction;
+@override final  Difficulty selectedDifficulty;
 @override final  int techPoints;
+@override final  bool hydrated;
+ final  Map<String, MissionProgress> _missionProgress;
+@override@JsonKey() Map<String, MissionProgress> get missionProgress {
+  if (_missionProgress is EqualUnmodifiableMapView) return _missionProgress;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_missionProgress);
+}
+
+ final  Map<String, int> _labUpgrades;
+@override@JsonKey() Map<String, int> get labUpgrades {
+  if (_labUpgrades is EqualUnmodifiableMapView) return _labUpgrades;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_labUpgrades);
+}
+
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
@@ -515,16 +799,16 @@ _$ProfileStateCopyWith<_ProfileState> get copyWith => __$ProfileStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileState&&(identical(other.selectedFaction, selectedFaction) || other.selectedFaction == selectedFaction)&&(identical(other.techPoints, techPoints) || other.techPoints == techPoints));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileState&&(identical(other.selectedFaction, selectedFaction) || other.selectedFaction == selectedFaction)&&(identical(other.selectedDifficulty, selectedDifficulty) || other.selectedDifficulty == selectedDifficulty)&&(identical(other.techPoints, techPoints) || other.techPoints == techPoints)&&(identical(other.hydrated, hydrated) || other.hydrated == hydrated)&&const DeepCollectionEquality().equals(other._missionProgress, _missionProgress)&&const DeepCollectionEquality().equals(other._labUpgrades, _labUpgrades));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,selectedFaction,techPoints);
+int get hashCode => Object.hash(runtimeType,selectedFaction,selectedDifficulty,techPoints,hydrated,const DeepCollectionEquality().hash(_missionProgress),const DeepCollectionEquality().hash(_labUpgrades));
 
 @override
 String toString() {
-  return 'ProfileState(selectedFaction: $selectedFaction, techPoints: $techPoints)';
+  return 'ProfileState(selectedFaction: $selectedFaction, selectedDifficulty: $selectedDifficulty, techPoints: $techPoints, hydrated: $hydrated, missionProgress: $missionProgress, labUpgrades: $labUpgrades)';
 }
 
 
@@ -535,7 +819,7 @@ abstract mixin class _$ProfileStateCopyWith<$Res> implements $ProfileStateCopyWi
   factory _$ProfileStateCopyWith(_ProfileState value, $Res Function(_ProfileState) _then) = __$ProfileStateCopyWithImpl;
 @override @useResult
 $Res call({
- Faction selectedFaction, int techPoints
+ Faction selectedFaction, Difficulty selectedDifficulty, int techPoints, bool hydrated, Map<String, MissionProgress> missionProgress, Map<String, int> labUpgrades
 });
 
 
@@ -552,11 +836,15 @@ class __$ProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? selectedFaction = null,Object? techPoints = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? selectedFaction = null,Object? selectedDifficulty = null,Object? techPoints = null,Object? hydrated = null,Object? missionProgress = null,Object? labUpgrades = null,}) {
   return _then(_ProfileState(
 selectedFaction: null == selectedFaction ? _self.selectedFaction : selectedFaction // ignore: cast_nullable_to_non_nullable
-as Faction,techPoints: null == techPoints ? _self.techPoints : techPoints // ignore: cast_nullable_to_non_nullable
-as int,
+as Faction,selectedDifficulty: null == selectedDifficulty ? _self.selectedDifficulty : selectedDifficulty // ignore: cast_nullable_to_non_nullable
+as Difficulty,techPoints: null == techPoints ? _self.techPoints : techPoints // ignore: cast_nullable_to_non_nullable
+as int,hydrated: null == hydrated ? _self.hydrated : hydrated // ignore: cast_nullable_to_non_nullable
+as bool,missionProgress: null == missionProgress ? _self._missionProgress : missionProgress // ignore: cast_nullable_to_non_nullable
+as Map<String, MissionProgress>,labUpgrades: null == labUpgrades ? _self._labUpgrades : labUpgrades // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,
   ));
 }
 

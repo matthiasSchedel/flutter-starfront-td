@@ -1,0 +1,19 @@
+{
+  "factions": [
+    {
+      "id": "terran",
+      "enemy_cycle": ["xenos", "synthari"],
+      "briefing_prefix": "Terran command report"
+    },
+    {
+      "id": "synthari",
+      "enemy_cycle": ["terran", "xenos"],
+      "briefing_prefix": "Synthari nexus transmission"
+    },
+    {
+      "id": "xenos",
+      "enemy_cycle": ["terran", "synthari"],
+      "briefing_prefix": "Xenos brood imperative"
+    }
+  ]
+}

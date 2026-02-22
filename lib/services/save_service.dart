@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -10,13 +11,28 @@ class SaveService {
 
   static const _boxName = 'player_profile';
   static const _profileKey = 'profile';
+  bool _initialized = false;
 
   Future<void> init() async {
-    await Hive.initFlutter();
-    await Hive.openBox<String>(_boxName);
+    if (_initialized) {
+      return;
+    }
+    try {
+      await Hive.initFlutter();
+    } catch (_) {
+      final dir = await Directory.systemTemp.createTemp('starfront_td_hive_');
+      Hive.init(dir.path);
+    }
+    if (!Hive.isBoxOpen(_boxName)) {
+      await Hive.openBox<String>(_boxName);
+    }
+    _initialized = true;
   }
 
   Future<PlayerProfile> loadProfile() async {
+    if (!_initialized) {
+      await init();
+    }
     final box = Hive.box<String>(_boxName);
     final encoded = box.get(_profileKey);
     if (encoded == null) {
@@ -30,6 +46,9 @@ class SaveService {
   }
 
   Future<void> saveProfile(PlayerProfile profile) async {
+    if (!_initialized) {
+      await init();
+    }
     final box = Hive.box<String>(_boxName);
     await box.put(_profileKey, jsonEncode(profile.toJson()));
   }
